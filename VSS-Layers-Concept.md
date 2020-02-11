@@ -2,14 +2,29 @@ Starting point: [VSS Composable Layers](https://at.projects.genivi.org/wiki/page
 
 ## USE CASES
 
-There are two major use-cases for layering
+There are a few major use-cases for layering
 
 ### Proprietary additions to the vocabulary
-Those **proprietary** changes expand the vocabulary of signals/attributes, which should not go upstream (yet).
-In case of the decision to publish them it should be easy to do so.
+Those **proprietary** changes expand the vocabulary (list of signals/attributes), which should not go upstream (yet).  In case of the decision to publish them it should be easy to do so.
 
 This layering approach is already given by the ```private``` branch. A possible improvement here would be merging
 of sub-branches, instead of simple overwrite.
+
+### Supplementary metadata
+
+Qualitative aspects of signals that are not (yet) part of the standard metadata
+* Robustness/quality requirement on this signal
+* Real-time requirements?
+* ...
+
+### Supplementary categorization of data
+
+* Put signals into groups, i.e. categories. 
+
+Such as:
+* Categorize signals from privacy sensitivity perspective (which could change app behavior)
+* Other OEM-specific categories (ownership, responsibility)
+* Signals are part of named access control lists / permission groups
 
 ### Deployment requirements
 In case VSS gets deployed, customisation is needed for various reasons (vehicle configuration, markets, etc.). Those changes are not changing the vocabulary itself but rather its usage.
@@ -67,3 +82,10 @@ data per configuration/deployment.
 * Layer file(s) as additional input of ```compiler```
 * Skeleton can be created through tooling
 * Improvement of merge case in ```private``` branch 
+
+### Examples
+
+Examples of methods to define access control groups was given in:
+https://github.com/GENIVI/vehicle_signal_specification/pull/137
+
+
