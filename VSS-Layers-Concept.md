@@ -83,6 +83,9 @@ data per configuration/deployment.
 * Skeleton can be created through tooling
 * Improvement of merge case in ```private``` branch 
 
+### Grouping
+Groups introduce new subjects, which change meta-data for all listed signals in the same way.
+
 ### Examples
 
 Examples of methods to define access control groups was given in:
