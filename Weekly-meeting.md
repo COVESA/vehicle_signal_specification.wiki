@@ -6,3 +6,24 @@ Starting from the 31st of March 2020, every Tuesday 6:30pm UTC
 * Issues raised at the W3C virtual F2F
 * Finalising repository split (tools and specification)
 * Orga to get towards VSS2
+
+> **Notes:**<br/>
+> -- Topic: [PR 144](../../pull/144) --<br/>
+> Daniel: Question, if benefit of Hugo is worth having the extra submodule <br/>
+> Gunnar, Ulf, agreed that documentation works well <br/>
+> Gunnar: Need input regarding documentation to complete repository split <br/>
+> Daniel: Will look at it and provide input <br/> <br/>
+> -- Topic: [PR 143](../../pull/143) --<br/>
+> Magnus: Will check the code and rate <br/><br/>
+> -- Topic: [PR 137](../../pull/137) --<br/>
+> Stays until Layer documentation is completed<br/><br/>
+>-- Topic: [PR 92](../../pull/92) --<br/>
+> Daniel: Closing and making new proposal.<br/><br/>
+> -- Topic: Issues --<br/>
+> We touched and documented in the issues: 
+> [Issue 149](../../issues/149)
+> [Issue 148](../../issues/148)
+> [Issue 147](../../issues/147)
+
+
+
