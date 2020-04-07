@@ -5,7 +5,7 @@ Starting from the 31st of March 2020, every Tuesday 6:30pm UTC
 ## 2020/04/07
 * How to use yaml [Issue 149](../../issues/149)
 * Includes/Enum story
-  Nice way of handling includes can be found[here](https://stackoverflow.com/a/9577670)
+  Nice way of handling includes can be found [here](https://stackoverflow.com/a/9577670)
 
 ## 2020/03/31
 * Issues raised at the W3C virtual F2F
