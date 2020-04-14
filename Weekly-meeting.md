@@ -2,10 +2,27 @@ Starting from the 31st of March 2020, every Tuesday 6:30pm UTC
 
 [.ics file](https://zoom.us/meeting/upEpce2sqTIuORllh9RmkAj8Qhbgd5CWwg/ics?icsToken=98tyKu6tqj0uHtOctFzHd7YqE97-b8_Il158pq9VxS3oCAFZOjL-NOVGZ5FIB9-B)
 
+## 2020/04/14
+* How to use yaml (Proposal of Magnus) [Issue 149](../../issues/149)
+* Includes/Enum story
+  Nice way of handling includes can be found [here](https://stackoverflow.com/a/9577670)
+
 ## 2020/04/07
 * How to use yaml [Issue 149](../../issues/149)
 * Includes/Enum story
   Nice way of handling includes can be found [here](https://stackoverflow.com/a/9577670)
+
+> **Notes:**<br/>
+> -- Topic: Going through the list of PRs
+> -- Topic: [Issue 149](../../issues/149) --<br/>
+> While going over the issue the instantiation was discussed
+> and especially, how the instances should appear in the tree
+> * at the end, and then if the node, which holds the instances needs a special type
+> * as is, in the path
+> Agreed upon, that documentation is missing and further discussion is needed.<br/>
+> Discussion on yaml in the issue documented.
+> <br/>
+> Includes/Enums hasn't been discussed
 
 ## 2020/03/31
 * Issues raised at the W3C virtual F2F
@@ -29,4 +46,3 @@ Starting from the 31st of March 2020, every Tuesday 6:30pm UTC
 > [Issue 149](../../issues/149)
 > [Issue 148](../../issues/148)
 > [Issue 147](../../issues/147)
-
