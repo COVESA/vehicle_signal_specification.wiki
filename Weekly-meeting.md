@@ -1,6 +1,8 @@
 Starting from the 31st of March 2020, every Tuesday 6:30pm UTC
 
-[.ics file](https://zoom.us/meeting/upEpce2sqTIuORllh9RmkAj8Qhbgd5CWwg/ics?icsToken=98tyKu6tqj0uHtOctFzHd7YqE97-b8_Il158pq9VxS3oCAFZOjL-NOVGZ5FIB9-B)
+[Meeting Information](https://bmwgroup.webex.com/bmwgroup/j.php?MTID=mc62a2cde33a4fa54346b3f53c9b38431)
+
+Notes usually taken in Issues or PRs directly.
 
 ## 2020/04/14
 * How to use yaml (Proposal of Magnus) [Issue 149](../../issues/149)
