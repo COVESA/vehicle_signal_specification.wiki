@@ -2,7 +2,7 @@ Starting from the 31st of March 2020, every Tuesday 6:30pm UTC
 
 [Meeting Information](https://bmwgroup.webex.com/bmwgroup/j.php?MTID=mc62a2cde33a4fa54346b3f53c9b38431)
 
-Notes usually taken in Issues or PRs directly.
+Notes usually taken in issues or PRs directly.
 
 ## 2020/04/14
 * How to use yaml (Proposal of Magnus) [Issue 149](../../issues/149)
