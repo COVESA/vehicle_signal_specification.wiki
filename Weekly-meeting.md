@@ -1,6 +1,6 @@
 Starting from the 31st of March 2020, every Tuesday 6:30pm UTC
 
-[Meeting Information](https://bmwgroup.webex.com/bmwgroup/j.php?MTID=mc62a2cde33a4fa54346b3f53c9b38431)
+[Meeting Information](https://zoom.us/j/754644794?pwd=xudAUYzI2FJdQJDkp8qHsMG7i4WPnK4b)
 
 Notes usually taken in issues or PRs directly.
 
