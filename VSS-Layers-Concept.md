@@ -1,137 +1,248 @@
-Starting point: [VSS Composable Layers](https://at.projects.genivi.org/wiki/pages/viewpageattachments.action?pageId=40402952&sortBy=date&highlight=VSS+composable+layers+-+draft+20200114.pdf&&preview=/40402952/47711024/VSS%20composable%20layers%20-%20draft%2020200114.pdf)
+# VSS Layers
 
-## USE CASES
+VSS defines the standard catalog for vehicle signals, independent of the used protocol and environment.
+In order to adopt the specification we realize, that certain additions and modifications to the standard catalog are necessary.
+VSS Layers are meant to bring you a standardized way of handling those changes.
+Those are the use cases we see:
 
-There are a few major use-cases for layering
+1. **Adding new nodes:** By adding nodes the standard catalog can be extended with proprietrary concepts.
+1. **Change the value of existing metadata:** The standard catalog defines metadata based on what is assumed to be an average vehicle. 
+Configurations are different (e.g. instantiation), so this should be configurable.
+1. **Adding new key/value pairs as additional metadata:** Deploying VSS to a specific scenario, needs in many cases additional information.
+This should be enabled by the layer concept.
+1. **Removing nodes or certain key/value pairs:** Not every vehicle configuration needs the same set of nodes or metadata. Those should be removable.
+1. **Multiple layer files:** VSS layers can be split into several files in order to clearly separate concerns. 
+In order to keep a determinstic result a clear order has to remain.
 
-### Proprietary additions to the vocabulary
-Those **proprietary** changes expand the vocabulary (list of signals/attributes), which should not go upstream (yet).  In case of the decision to publish them it should be easy to do so.
+## Create a new layer
 
-This layering approach is already given by the ```private``` branch. A possible improvement here would be merging
-of sub-branches, instead of simple overwrite.
+The format for the layer file shall be the same as defined in VSS.
+It's assumed that the layers are defined in separate vspec files outside the standard catalog.
+There are two ways of defining the structure.
 
-### Supplementary metadata
+### Using `#include` statement
+Nested file structures using the include statement is best suited, but not limited to, extensions with proprietrary signals.
 
-Qualitative aspects of signals that are not (yet) part of the standard metadata
-* Robustness/quality requirement on this signal
-* Real-time requirements?
-* ...
-
-### Supplementary categorization of data
-
-* Put signals into groups, i.e. categories. 
-
-Such as:
-* Categorize signals from privacy sensitivity perspective (which could change app behavior)
-* Other OEM-specific categories (ownership, responsibility)
-* Signals are part of named access control lists / permission groups
-
-### Deployment requirements
-In case VSS gets deployed, customisation is needed for various reasons (vehicle configuration, markets, etc.). Those changes are not changing the vocabulary itself but rather its usage.
-
-#### Overwriting meta data
-There's meta data, which is static, as it defines the standard vocabulary. This data shouldn't be changed. But there's meta data, which changes with the configuration of the vehicle, like instantiation of components (e.g. doors). Configuration specific meta data shall be changeable.
-
-#### Adding meta data
-Certain configurations need specific meta data at time of deployment. It can be a specific vehicle configuration, privacy settings, markets or mapping and adapting of original source data towards the taxonomy. This meta data has to be attached to the original specification.
-
-#### Defining a subset of nodes
-Almost all vehicle configuration only support a subset of nodes. That should be configurable.
-
-## Approaches
-
-### What to standardise in layer concept
-Additional meta data often differs quite a lot. An generic approach with tool support makes sense. Defining keys for additional meta data only in generic cases (e.g. access rights, etc.)
-
-### Data Format
-As YAML is used for the specification, it should be the same for VSS Layers.
-
-### Placing the files
-
-#### Next to spec files
-One option is to follow the structure of the specification, with a specific ending.
-
-##### PROS
-* Follows approach of specification
-
-##### CONS
-* Hard to do with ```include```, as additional meta data will be often on leaf level.
-Through ```include``` the structure of the spec is not equivalent with the structure
-of the tree
-* Many layers clutter the spec
-
-#### One single file per layer
-One option is to create one file with all nodes for adding and overwriting meta
-data per configuration/deployment.
+**ProprietrarySignalsLayer.vspec**
+```yml
+# Content of ProprietrarySignalsLayer.vspec
+MyNewBranch:
+  type: branch
+  description: Proprietrary branch
+#include ProprietraryDetailedBranch.vspec MyNewBranch
 ```
-/spec/...
-/layers/
-/layers/config-xy.layer
-```
-The resulting file lists all nodes and branches of the specification and follows the following rule:
-* additional meta data on branch-level is used for the entire subtree, unless it's overwritten in another node of the subtree
-* if a node is removed, that means that it doesn't appear in the serialisation
-* the file is written in ```yaml```, but new keywords can be introduced
-* values can be overwritten, like ```min```/```max```
-
-**Resulting layer file**
-```yaml
-#
-# This is an example of a layer file
-# Skeleton generated by tooling
-
-# access for all nodes in subtree
-Vehicle.Drivetrain.InternalCombustionEngine:
-    access: all
-
-Vehicle.Drivetrain.InternalCombustionEngine.Displacement:
-    key: value
-
-# Displacement not part of the deployment
-#Vehicle.Drivetrain.InternalCombustionEngine.Configuration:
-
-Vehicle.Drivetrain.InternalCombustionEngine.MaxPower:
-    key: value
-    source: CAN
-
-Vehicle.Drivetrain.InternalCombustionEngine.MaxTorque:
-    key: value
-    source: ETH
-
-Vehicle.Drivetrain.InternalCombustionEngine.FuelType:
-    key: value
-    source: ETH
-
-# access overwritten for 'engine' subtree
-Vehicle.Drivetrain.InternalCombustionEngine.Engine:
-    access: group1
-
-# Change of max value in specification
-Vehicle.Drivetrain.InternalCombustionEngine.Engine.Speed:
-    max: 999999
-    source: CAN
+**ProprietraryDetailedBranch.vspec**
+```yml
+# Content of ProprietraryDetailedBranch.vspec
+MyNewActuator:
+  type: actuator
+  datatype: string
+  description: My proprietrary actuator
 ```
 
-##### PROS
-* Same structure as the tree
-* Clearly separates vocabulary (somewhat global) and layer information (somewhat local)
-* Skeleton can be created through tooling
+#### Best Practice
+Even when using a nested file structure, non-modified branches in the path to a layered node shall not be duplicated, but defined as prefix to the new/modified nodes.
 
-##### CONS
-* Different way of handling spec and layers
+**ProprietrarySignalsLayer.vspec**
+```yml
+# Content of ProprietrarySignalsLayer.vspec
+Vehicle.Cabin.Sunroof.Position: #< modification of an existing node
+  min: 0 #< modified min value (§2)
+  prorietrary: metadata #< new metadata added (§3)
+Vehicle.Cabin.Infotainment.MyNewBranch: #< newly defined branch (§1)
+  type: branch
+  description: Proprietrary branch
+#include ProprietraryDetailedBranch.vspec MyNewBranch
+```
+**ProprietrarySignalsLayer.vspec**
+```yml
+# Content of ProprietraryDetailedBranch.vspec
+MyNewActuator: #< newly defined actuator ($1)
+  type: actuator
+  datatype: string
+  description: My proprietrary actuator
+```
+
+### Using a flattened list of nodes 
+
+Similar to using `#includes` it's by definition allowed to create one file, using the dot notation to identify the nodes. 
+Following the example above it would be:
+
+**OneFileLayer.vspec**
+```yml
+# Content of ProprietrarySignalsLayer.vspec
+Vehicle.Cabin.Sunroof.Position: #< modification of an existing node
+  min: 0 #< modified min value (§2)
+  prorietrary: metadata #< new metadata added (§3)
+
+Vehicle.Cabin.Infotainment.MyNewBranch: #< newly defined branch (§1)
+  type: branch
+  description: Proprietrary branch
+
+Vehicle.Cabin.Infotainment.MyNewBranch.MyNewActuator: #< newly defined actuator ($1)
+  type: actuator
+  datatype: string
+  description: My proprietrary actuator
+```
 
 
-### Tooling support
-* Layer file(s) as additional input of ```compiler```
-* Skeleton can be created through tooling
-* Improvement of merge case in ```private``` branch 
+#MEETING MINUTES
 
-### Grouping
-Groups introduce new subjects, which change meta-data for all listed signals in the same way.
+## Functional Requirements
 
-### Examples
+### Add new nodes 
 
-Examples of methods to define access control groups was given in:
-https://github.com/GENIVI/vehicle_signal_specification/pull/137
+* Using different catalogs
+* Combine standard catalog with a proprietrary one
+* Private Branch equivalent, but more generic 
+
+### Change the value of existing meta data 
+
+* As example default value, instances, min, max (does it have to be in standard?)
+* Mandatory data not meant to be changed (name, description, datatype (?)) / needs more work
+
+#### Tickets
+
+* Dynamic arrays
+https://github.com/GENIVI/vehicle_signal_specification/issues/333 
 
 
+### Add new key/value pairs as additional meta data
+
+* Add more metadata on existing nodes, metadata which is not defined in VSS 
+
+#### Tickets
+* Additional information of sensors and actuators
+https://github.com/GENIVI/vehicle_signal_specification/issues/302
+* Make signals mandatory/optional 
+https://github.com/GENIVI/vehicle_signal_specification/issues/238
+* Access control
+https://github.com/GENIVI/vehicle_signal_specification/issues/111 
+
+### Remove nodes 
+
+* Remove nodes in case of deployment
+* electrical vehicle not support other powertrain
+
+#### Tickets
+* Tree pruning 
+https://github.com/GENIVI/vehicle_signal_specification/issues/252 
+
+
+### Remove existing key/value pairs from the meta data
+
+* make a key being undefined
+
+### Multiple Layer Files
+
+* useful in multiple scenarios (separation of concerns, e.g. deployment + privacy + access control)
+
+
+## The How
+
+* Format should be the same as in VSS 
+* long .-notation and include statement possible
+* order of layers should matter, 
+* manifest file as optional way of configuration of layers, besides CLI 
+* by flagging it's decided if:
+  * tree is extended
+  * metadata is changed
+  * nodes/metadata are deleted
+
+### Removal of nodes
+
+Various ideas:
+
+Removal example, using empty value = removal
+```
+Motor.CoolantTemperature:
+  datatype: int16
+  type:              <- removes "type:" entirely (*if* we allow type to be removed)
+  unit: celsius
+  description: Motor coolant temperature (if applicable).
+```
+
+Removal example, using no meta-data = remove signal
+```
+Motor.CoolantTemperature:  <- removed because meta-data is empty
+
+Vehicle.Powertrain.Transmission.Speed:
+  datatype: int32          <- modified
+```
+
+Removal example, requires all signals to be named in "deployment file" otherwise they are not included
+(in a code generator for example):
+
+"deployment file"
+```
+Motor.CoolantTemperature:   <- signal mentioned, therefore included
+   deployment_stuff: foo
+```
+
+### Tool invocation
+
+Example with flags to define if it's a (m)odel or (R)emoval file:
+```
+ $ mytool -m vss_rel_2.yaml -m privacy_layer.yaml -m deployment_info.yaml -R stuff_to_remove.yaml
+```
+... in this case nodes listed in stuff_to_remove.yaml gets removed.
+
+Example with flags to define if it's a (m)odel or (I)nclusion file:
+```
+ $ mytool -m vss_rel_2.yaml -m privacy_layer.yaml -m deployment_info.yaml -I deployment_whitelist.yaml
+```
+... in this case any node NOT listed in deployment_whitelist.yaml gets removed (not used in output).
+
+Proposal: "Allow" tools to include equivalent of -R and -I flags, one or the
+other or both, depending on need.
+
+Also support a manifest file instead of listing on command line
+```
+ $ mytool -f filelist.txt
+```
+
+filelist.txt example 1:
+```
+ vss_rel_2.2
+ +vss_privacy_info
+ +deployment
+ -removed_signals
+```
+
+filelist.txt example 2:
+```
+ basemodel: vss_rel_2.2
+ layer: vss_privacy_info
+ modification: ...
+ deployment: mydepl.yaml
+```
+
+filelist.txt example 3:
+```
+ model: vss_rel_2.2
+ model: vss_privacy_info
+ model: ...
+ Removal: mydepl.yaml
+```
+
+# Usage
+
+## Features
+1. When call the compiler, add additional folders and spec files for additional data structures to be included under the same root node.
+1. When call the compiler, add additional meta-data files
+1. Create stub files for adding metadata
+1. Define own spec files and add them during compile time under a specific subnode  
+
+## Creation
+
+How to call
+
+## Structure
+
+
+
+* Grouping, Multi-level / Hierarchical meta-data format
+https://github.com/GENIVI/vehicle_signal_specification/issues/313
+
+
+Do we have to distinguish between nodes and metadata? 
