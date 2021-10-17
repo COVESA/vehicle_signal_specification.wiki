@@ -1,4 +1,4 @@
-# VSS Layers
+# VSS Layers [DRAFT]
 
 VSS defines the standard catalog for vehicle signals, independent of the used protocol and environment.
 In order to adopt the specification we realize, that certain additions and modifications to the standard catalog are necessary.
@@ -86,7 +86,7 @@ Vehicle.Cabin.Infotainment.MyNewBranch.MyNewActuator: #< newly defined actuator 
 ```
 
 
-#MEETING MINUTES
+# MEETING MINUTES
 
 ## Functional Requirements
 
