@@ -8,7 +8,7 @@ Those are the use cases we see:
 1. **Adding new nodes:** By adding nodes the standard catalog can be extended with proprietrary concepts.
 1. **Change the value of existing metadata:** The standard catalog defines metadata based on what is assumed to be an average vehicle. 
 Configurations are different (e.g. instantiation), so this should be configurable.
-1. **Adding new key/value pairs as additional metadata:** Deploying VSS to a specific scenario, needs in many cases additional information.
+1. **Adding new key/value pairs as additional metadata:** Deploying VSS to a specific scenario often needs additional information.
 This should be enabled by the layer concept.
 1. **Removing nodes or certain key/value pairs:** Not every vehicle configuration needs the same set of nodes or metadata. Those should be removable.
 1. **Multiple layer files:** VSS layers can be split into several files in order to clearly separate concerns. 
@@ -16,73 +16,73 @@ In order to keep a determinstic result a clear order has to remain.
 
 ## Create a new layer
 
-The format for the layer file shall be the same as defined in VSS.
+The format for the layer file shall be the same as any other VSS file.
 It's assumed that the layers are defined in separate vspec files outside the standard catalog.
 There are two ways of defining the structure.
 
 ### Using `#include` statement
-Nested file structures using the include statement is best suited, but not limited to, extensions with proprietrary signals.
+Nested file structures using the include statement is best suited, but not limited to, extensions with proprietary signals.
 
-**ProprietrarySignalsLayer.vspec**
+**ProprietarySignalsLayer.vspec**
 ```yml
-# Content of ProprietrarySignalsLayer.vspec
+# Content of ProprietarySignalsLayer.vspec
 MyNewBranch:
   type: branch
-  description: Proprietrary branch
-#include ProprietraryDetailedBranch.vspec MyNewBranch
+  description: Proprietary branch
+#include ProprietaryDetailedBranch.vspec MyNewBranch
 ```
-**ProprietraryDetailedBranch.vspec**
+**ProprietaryDetailedBranch.vspec**
 ```yml
-# Content of ProprietraryDetailedBranch.vspec
+# Content of ProprietaryDetailedBranch.vspec
 MyNewActuator:
   type: actuator
   datatype: string
-  description: My proprietrary actuator
+  description: My proprietary actuator
 ```
 
 #### Best Practice
 Even when using a nested file structure, non-modified branches in the path to a layered node shall not be duplicated, but defined as prefix to the new/modified nodes.
 
-**ProprietrarySignalsLayer.vspec**
+**ProprietarySignalsLayer.vspec**
 ```yml
-# Content of ProprietrarySignalsLayer.vspec
+# Content of ProprietarySignalsLayer.vspec
 Vehicle.Cabin.Sunroof.Position: #< modification of an existing node
   min: 0 #< modified min value (§2)
-  prorietrary: metadata #< new metadata added (§3)
+  proprietary: metadata #< new metadata added (§3)
 Vehicle.Cabin.Infotainment.MyNewBranch: #< newly defined branch (§1)
   type: branch
-  description: Proprietrary branch
-#include ProprietraryDetailedBranch.vspec MyNewBranch
+  description: Proprietary branch
+#include ProprietaryDetailedBranch.vspec MyNewBranch
 ```
-**ProprietrarySignalsLayer.vspec**
+**ProprietarySignalsLayer.vspec**
 ```yml
-# Content of ProprietraryDetailedBranch.vspec
+# Content of ProprietaryDetailedBranch.vspec
 MyNewActuator: #< newly defined actuator ($1)
   type: actuator
   datatype: string
-  description: My proprietrary actuator
+  description: My proprietary actuator
 ```
 
 ### Using a flattened list of nodes 
 
-Similar to using `#includes` it's by definition allowed to create one file, using the dot notation to identify the nodes. 
+It's also possible to use the dot notation and the fully-qualified path to identify the nodes. 
 Following the example above it would be:
 
 **OneFileLayer.vspec**
 ```yml
-# Content of ProprietrarySignalsLayer.vspec
+# Content of ProprietarySignalsLayer.vspec
 Vehicle.Cabin.Sunroof.Position: #< modification of an existing node
   min: 0 #< modified min value (§2)
-  prorietrary: metadata #< new metadata added (§3)
+  prorietary: metadata #< new metadata added (§3)
 
 Vehicle.Cabin.Infotainment.MyNewBranch: #< newly defined branch (§1)
   type: branch
-  description: Proprietrary branch
+  description: Proprietary branch
 
 Vehicle.Cabin.Infotainment.MyNewBranch.MyNewActuator: #< newly defined actuator ($1)
   type: actuator
   datatype: string
-  description: My proprietrary actuator
+  description: My proprietary actuator
 ```
 
 
@@ -121,8 +121,8 @@ https://github.com/GENIVI/vehicle_signal_specification/issues/111
 
 ### Remove nodes 
 
-* Remove nodes in case of deployment
-* electrical vehicle not support other powertrain
+* Remove nodes, for example to indicate that a certain deployment does not include them.
+* Electrical vehicle might remove the existence of combustion-engine related information.
 
 #### Tickets
 * Tree pruning 
@@ -131,19 +131,19 @@ https://github.com/GENIVI/vehicle_signal_specification/issues/252
 
 ### Remove existing key/value pairs from the meta data
 
-* make a key being undefined
+* Make a key being undefined
 
 ### Multiple Layer Files
 
-* useful in multiple scenarios (separation of concerns, e.g. deployment + privacy + access control)
+* Useful in multiple scenarios (separation of concerns, e.g. deployment + privacy + access control)
 
 
 ## The How
 
 * Format should be the same as in VSS 
-* long .-notation and include statement possible
-* order of layers should matter, 
-* manifest file as optional way of configuration of layers, besides CLI 
+* Long .-notation and include statement possible
+* Order of layers should matter, 
+* Manifest file as optional way of configuration of layers, besides CLI 
 * by flagging it's decided if:
   * tree is extended
   * metadata is changed
