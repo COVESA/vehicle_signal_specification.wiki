@@ -1,8 +1,8 @@
 # V2.2
 
 ## Checklist VSS release
-- [ ] Decide on PRs, which should be included
-- [ ] Decide on version (breaking changes introduced?)
+- [x] Decide on PRs, which should be included
+- [x] Decide on version (breaking changes introduced?)
 - [ ] Update tools on main repository
 - [ ] Branch off to release branch
 - [ ] Update VERSION file in master branch
