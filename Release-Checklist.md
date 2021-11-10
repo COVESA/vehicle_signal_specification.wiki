@@ -6,6 +6,7 @@
 - [ ] Update tools on main repository
 - [ ] Branch off to release branch
 - [ ] Update VERSION file in master branch
+- [ ] Update default version in spec
 - [ ] Create log history since last release
 - [ ] Draft release notes
 - [ ] Create serialised files
