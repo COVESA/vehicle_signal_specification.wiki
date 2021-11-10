@@ -7,6 +7,7 @@
 - [ ] Branch off to release branch
 - [x] Update VERSION file in master branch
 - [x] Update default version in spec
+- [x] Update version in html documentation
 - [ ] Create log history since last release
 - [ ] Draft release notes
 - [ ] Create serialised files
