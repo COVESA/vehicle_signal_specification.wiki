@@ -1,3 +1,20 @@
+# V3.0
+
+## Checklist VSS release
+- [ ] Decide on PRs, which should be included
+- [ ] Decide on version (breaking changes introduced?)
+- [ ] Update tools on main repository
+- [ ] Update VERSION file in master branch
+- [ ] Update default version in spec
+- [ ] Update version in html documentation
+- [ ] Branch off to release branch
+- [ ] Create log history since last release
+- [ ] Draft release notes
+- [ ] Create serialised files
+- [ ] Create version tag
+- [ ] Publish in github, incl. files, documentation, release notes & history 
+
+
 # V2.2
 
 ## Checklist VSS release
