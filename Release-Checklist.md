@@ -7,11 +7,10 @@
 - [x] Update VERSION file in master branch
 - [x] Update default version in spec
 - [x] Update version in html documentation
-- [ ] Branch off to release branch
-- [ ] Create log history since last release
-- [ ] Draft release notes
-- [ ] Create serialised files
-- [ ] Create html of documentation
-- [ ] Create version tag
-- [ ] Publish in github, incl. files, documentation, release notes & history 
+- [x] Branch off to release branch
+- [x] Create log history since last release
+- [x] Draft release notes
+- [x] Create serialised files
+- [x] Create version tag
+- [x] Publish in github, incl. files, documentation, release notes & history 
 
