@@ -1,0 +1,18 @@
+* What is VSS?
+    * VSS is....
+* Why should I use VSS?
+* I have my own data standard, why should I use VSS?
+* Can I use VSS?
+    * Yes - Under... license
+* Is VSS mature enough to use?
+    * Yes...
+* Who is actively contributing to VSS?
+* Who is using VSS?
+* What projects are using VSS?
+* Where do I find VSS documentation?
+* How does VSS fit with SDV?
+* How does VSC relate to other standards?
+* How can I get involved with VSS?
+* How does VSC relate to VSS?
+* What does it cost to implement VSS?
+* How secure is VSS?
