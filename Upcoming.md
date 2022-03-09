@@ -1,1 +1,0 @@
-Here you find discussions about upcoming events, version, etc.
