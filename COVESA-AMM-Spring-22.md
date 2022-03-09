@@ -27,3 +27,4 @@ Maybe it's easiest to plan something, if we know who's coming in when and stays 
 |Who?|in|out|confirmed|
 |---|---|---|---|
 |@danielwilms|25th|27th|-|
+|@sebastianschidlt|25th evening|29th morning|-|
