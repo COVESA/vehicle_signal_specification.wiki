@@ -23,3 +23,5 @@
 * Can I use VSS in functional safety domain? eg ASIL (x)
 * When I use VSS how can I avoid loads of adapters with existing data models? 
 * Does anyone use VSS in the cloud or is it just in-vehicle?
+* What limitations does VSS have in-regards to things like Automated Driving systems?
+* Does VSS still make sense in the future where Automated driving will be likely having it's own data-model?
