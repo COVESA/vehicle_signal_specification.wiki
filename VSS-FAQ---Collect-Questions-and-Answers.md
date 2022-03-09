@@ -16,3 +16,10 @@
 * How does VSC relate to VSS?
 * What does it cost to implement VSS?
 * How secure is VSS?
+* How often does VSS change?
+* Does VSS help increase business revenue?
+* Does VSS help to reduce development cost & TTM (TimeToMarket)?
+* Are there any commercial VSS implementations with automotive support?
+* Can I use VSS in functional safety domain? eg ASIL (x)
+* When I use VSS how can I avoid loads of adapters with existing data models? 
+* Does anyone use VSS in the cloud or is it just in-vehicle?
