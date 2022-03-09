@@ -1,0 +1,29 @@
+The [COVESA AMM](https://www.eventleaf.com/e/COVESAAMM) will be held between the 26th and 27th of April. As it will be for now planned as a physical event, it would be great to use the chance to discuss some of the topics in person.
+
+## Presentations
+
+| Topic  | Persons | Agreed | Timeslot |
+|---|---|---|---|
+| VSS/VSS-tools Status  | @erikbosch, @danielwilms | -  | -  |
+| VSSo Status  | @danielwilms, @felix-loesch | -  | -  |
+
+@paulboyes please give feedback about possible time slots
+
+## Workshop topics
+
+### Base tooling rewrite
+Work together, to get the tooling in shape
+
+### VSS vs. VSC
+How can they be aligned?
+
+### Layers
+Tool support, best practices and next steps.
+
+## Get together
+
+Maybe it's easiest to plan something, if we know who's coming in when and stays for how long:
+
+|Who?|in|out|confirmed|
+|---|---|---|---|
+|@danielwilms|25th|27th|-|
