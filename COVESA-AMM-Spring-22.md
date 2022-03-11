@@ -14,7 +14,7 @@ The [COVESA AMM](https://www.eventleaf.com/e/COVESAAMM) will be held between the
 ### Base tooling rewrite
 Work together, to get the tooling in shape
 
-@erikbosch: Shall we possibly extend this to a general tooling discussion.
+_@erikbosch: Shall we possibly extend this to a general tooling discussion. Is the current set of tools sufficient? Are all used? Does documentation of each tool need to be improved?_
 
 ### VSS vs. VSC
 How can they be aligned?
