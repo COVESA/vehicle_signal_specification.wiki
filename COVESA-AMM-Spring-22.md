@@ -14,7 +14,7 @@ The [COVESA AMM](https://www.eventleaf.com/e/COVESAAMM) will be held between the
 ### Base tooling rewrite
 Work together, to get the tooling in shape
 
-_@erikbosch: Shall we possibly extend this to a general tooling discussion. Is the current set of tools sufficient? Are all used? Does documentation of each tool need to be improved?_
+_@erikbosch: Shall we possibly extend this to a general tooling discussion (or have that as a separate session). Is the current set of tools sufficient? Are all used? Does documentation of each tool need to be improved? Are there tools (or specifications missing) - like formal definition of APIs accessing VSS data (read/write/subscribe) using e.g. C++ and Python, similar to what VISS defines for Websockets, HTTPS and MQTT._
 
 ### VSS vs. VSC
 How can they be aligned?
