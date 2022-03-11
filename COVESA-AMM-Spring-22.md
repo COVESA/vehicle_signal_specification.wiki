@@ -14,6 +14,8 @@ The [COVESA AMM](https://www.eventleaf.com/e/COVESAAMM) will be held between the
 ### Base tooling rewrite
 Work together, to get the tooling in shape
 
+@erikbosch: Shall we possibly extend this to a general tooling discussion.
+
 ### VSS vs. VSC
 How can they be aligned?
 
@@ -28,3 +30,4 @@ Maybe it's easiest to plan something, if we know who's coming in when and stays 
 |---|---|---|---|
 |@danielwilms|25th evening|28th morning|-|
 |@sebastianschildt|25th evening|29th morning|-|
+|@erikbosch|25th evening|29th morning|-|
