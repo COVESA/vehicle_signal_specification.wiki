@@ -1,4 +1,4 @@
-The [COVESA AMM](https://www.eventleaf.com/e/COVESAAMM) will be held between the 26th and 27th of April. As it will be for now planned as a physical event, it would be great to use the chance to discuss some of the topics in person.
+The [COVESA AMM](https://www.eventleaf.com/e/COVESAAMM) will be held between the 26th and 28th of April. As it will be for now planned as a physical event, it would be great to use the chance to discuss some of the topics in person.
 
 ## Presentations
 
