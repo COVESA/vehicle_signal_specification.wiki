@@ -30,5 +30,6 @@ Maybe it's easiest to plan something, if we know who's coming in when and stays 
 |---|---|---|---|
 |@danielwilms|25th evening|28th morning|-|
 |@sebastianschildt|25th evening|29th morning|-|
+|@felix-loesch|25th evening|27th evening|-|
 |@erikbosch|25th evening|29th morning|-|
 |@slawr (Stephen Lawrence)|24th evening|29th morning|-|
