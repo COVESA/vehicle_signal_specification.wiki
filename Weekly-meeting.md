@@ -10,7 +10,7 @@ Withing the meetings we discuss issues and PRs of the following repositories:
 * [w3c/vsso](https://github.com/w3c/vsso)
 
 [Join meeting](https://zoom.us/j/754644794?pwd=xudAUYzI2FIrjarmbjh_kyziHfW2LizNPg)  
-[Calendar entry](https://zoom.us/meeting/upEpce2sqTIuORllh9RmkAj8Qhbgd5CWwg/ics?icsToken=98tyKu6tqj0uHtOctFzHd7YqE97-b8_Il158pq9VxS3oCAFZOjL-NOVGZ5FIB9-B) 
+
 
 Notes usually taken in issues or PRs directly.
 
