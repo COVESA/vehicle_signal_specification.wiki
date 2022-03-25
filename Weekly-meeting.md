@@ -1,10 +1,12 @@
 ## Meeting
 
-Starting from the 31st of March 2020, every Tuesday 7:00pm CET.
+Discussing everything VSS, every Tuesday 16:00 CE(S)T.
+
+(check https://wiki.covesa.global/display/WIK4/COVESA+Common+Meeting+Schedule  for global COVESA meeting schedule)
 
 Withing the meetings we discuss issues and PRs of the following repositories:
-* [GENIVI/vehicle_signal_specification](https://github.com/GENIVI/vehicle_signal_specification)
-* [GENIVI/vss-tools](https://github.com/GENIVI/vss-tools)
+* [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification)
+* [COVESA/vss-tools](https://github.com/COVESA/vss-tools)
 * [w3c/vsso](https://github.com/w3c/vsso)
 
 [Join meeting](https://zoom.us/j/754644794?pwd=xudAUYzI2FIrjarmbjh_kyziHfW2LizNPg)  
@@ -18,4 +20,4 @@ Meeting cancellations will be announced here. Further updates on the meeting age
 
 ## Meeting cancellations
 
-* **05/10/21** No meeting, as Genivi All Members will be on the same day!
+* **05/10/21** No meeting, as COVESA All Members will be on the same day!
