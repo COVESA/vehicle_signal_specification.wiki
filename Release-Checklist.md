@@ -7,6 +7,7 @@ Target date: 30/06/2022
 - [ ] first example file for motorbike layer (if accepted)
 - [ ] wiper PR
 - [ ] logo!
+- [ ] tests @danielwilms
 
 
 ## Checklist VSS release
