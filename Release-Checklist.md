@@ -1,5 +1,14 @@
 # V3.0
 
+Target date: 30/06/2022
+
+## Todo
+- [ ] documentation of layers
+- [ ] first example file for motorbike layer (if accepted)
+- [ ] wiper PR
+- [ ] logo!
+
+
 ## Checklist VSS release
 - [ ] Decide on PRs, which should be included
 - [ ] Decide on version (breaking changes introduced?)
