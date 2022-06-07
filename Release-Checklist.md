@@ -3,9 +3,10 @@
 Target date: 30/06/2022
 
 ## Todo
-- [ ] documentation of layers
+- [ ] documentation of layers in tools
+- [ ] documentation of layers in vss
 - [ ] first example file for motorbike layer (if accepted)
-- [ ] wiper PR
+- [x] wiper PR
 - [ ] logo!
 - [ ] tests @danielwilms
 
