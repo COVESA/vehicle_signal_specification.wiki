@@ -3,12 +3,12 @@
 Target date: 30/06/2022
 
 ## Todo
-- [ ] documentation of layers in tools
-- [ ] documentation of layers in vss
-- [ ] first example file for motorbike layer (if accepted)
+- [ ] documentation of layers in tools (@sebastian)
+- [ ] documentation of layers in vss (@daniel)
+- [ ] first example file for motorbike layer (if accepted - with remarks!)
 - [x] wiper PR
 - [ ] logo!
-- [ ] tests @danielwilms
+- [x] tests @danielwilms
 
 
 ## Checklist VSS release
