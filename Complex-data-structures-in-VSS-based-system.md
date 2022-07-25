@@ -1,0 +1,20 @@
+This is intended to summarise discussion and _proposals_ of discussions similar to there https://github.com/COVESA/vehicle_signal_specification/issues/326
+
+# Background
+VSS has many (prospective) users, because it's simple hierarchal model of simple signals is a good fit for automotive signals. When applying this model (and an acompanying tech stack) in a use case, often the are requirements which exceed current VSS's scop and abilities, most often complex interactions ("RPC"s) or complex data structures.
+
+In the case of complex interactions such as complex service or method calls, it has long been consnesuns, that a *data* model such as VSS is not the place for them. There several technologies for this such as [GRPC](https://grpc.io) or maybe COVESAs own [VSC](https://github.com/COVESA/vehicle_service_catalog).
+
+
+For complex data structures no solutions/consensus has been reached. In an vehicle one is likely to consider tech stack that work by "grouping" or nesting data items into complex structures. ROS2, DDS or protbuf-based systems are an example. When using a VSS based techstack the question is can this data sources/models be used, and if so, how.
+
+Proposed answers fall into roughly three categories (although it is more of a continuum)
+
+1. "Out of scope": Limit VSS to what it is today, and declare this an pthogonal problem
+2. Show some way, how to use existing VSS mechanisms and best practices in implementation to integrate data structures from other systems
+3. Extend VSS in some form  to help with this.
+
+
+## Solutions suggested so far
+(order of "appearance in discussion")
+
