@@ -7,7 +7,7 @@ The example would look like this
 
 
 
-```
+```yaml 
 ADAS.Lidar.Front
     type: branch
 
@@ -18,7 +18,7 @@ ADAS.Lidar.Front.ObstacleList
 
 Then we may have an overlay `myprotostack-overlay.vspec`
 
-```
+```yaml
 ADAS.Lidar.Front
     type: branch
 
