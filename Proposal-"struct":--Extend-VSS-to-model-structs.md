@@ -76,3 +76,5 @@ Example JSON: https://github.com/kkoppolu1/vss-tools/commit/342c94608e48a43df9d8
 Would we really want to inter-mingle datatype definition into the same tree (at least in output) as the VSS data model itself, for example in the example `Vehicle.ADAS.Lidar.Front.Obstacles` is an element that might be set or queried in an access protocol such as VISS, while the similar looking `Vehicle.ADAS.Lidar.Front.ObstacleList` is datatype definition, which is conceptually quite different.
 
 This is however, no inherent to the "extend VSS approach", this could probably designed to keep datatype definitions outside the definition of the tree itself as well in input as well as output.
+
+Check https://github.com/COVESA/vehicle_signal_specification/wiki/Proposal-%22struct%22:-Extend-VSS-to-model-structs---Option-2 for a variant of this proposal
