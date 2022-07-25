@@ -15,6 +15,29 @@ Proposed answers fall into roughly three categories (although it is more of a co
 3. Extend VSS in some form  to help with this.
 
 
-## Solutions suggested so far
-(order of "appearance in discussion")
+# Solutions suggested so far
+(order of "appearance in discussion", no other meaning implied)
+
+Note that some solutions use the following model as example
+
+```
+ObstacleClass
+{
+    uint64 class
+}
+
+Obstacle 
+{
+    uint64 id
+    ObstacleClass class
+    float64 probability
+}
+
+ObstacleList 
+{
+    Obstacle[] obstacles
+}
+```
+
+This is *just an example*, and does not imply VSS should model sich data in the standard catalogue. It does however serve as a good example of a typical data structure one might encounter in ROS2 or similar system.
 
