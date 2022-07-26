@@ -61,4 +61,12 @@ vehicle.adas.lidar.front.obstacles
 or you just generate granulated protobuf messages from VSS and rest of the code you write in your main protofile 
 
 -> message myCustomMessage( repeated **VehicleAdasLidarObstacles** myCustomData = 1)
+
+
+## Disadvantages
+- Inconsistent array handling. Arrays of primitive types are natively supported using the __datatype__ keyword while arrays of higher-order types (structs) are left to the deployment stage.
+- Using branches results in a fragmented type system where primitives are defined as a property of sensors/actuators/attributes via the __datatype__ keyword while higher-order types (structs) are defined outside the sensors/actuators/attributes as a __branch__.
+
+## Neutral
+- This results in a fundamentally different model - higher order types (structs) are a combination of sensors/actuators/attribute values rather than sensors/actuators/attributes' value type being a struct.
                     
