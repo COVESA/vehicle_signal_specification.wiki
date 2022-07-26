@@ -14,6 +14,11 @@ Proposed answers fall into roughly three categories (although it is more of a co
 2. Show some way, how to use existing VSS mechanisms and best practices in implementation to integrate data structures from other systems
 3. Extend VSS in some form  to help with this.
 
+# Is it out of scope?
+
+Basic question is how to define interface definitions and where to place modifications. The following image argues, that the standard catalogue is free of custom needs of potential use of the standard catalog. It is the basic contract, and allows structural flexibility, while sticking to the definitions. The flexibility is defined _outside_ the standard catalog.
+![](https://user-images.githubusercontent.com/2179688/180999283-35b7056e-0216-49a2-8e99-280ca5a276b3.png)
+
 
 # Solutions suggested so far
 (order of "appearance in discussion", no other meaning implied)
