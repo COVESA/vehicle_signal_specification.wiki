@@ -49,8 +49,15 @@ You could build similar things for other stacks/IDLs of course
  - Information about the data structure is lost to VSS stacks that do not know how to handle this form of data specifically
 
 ## Neutral
- - This is basically "tunneling" (anyone remember stuffing base64 in CDATA in XML? :) ). Whether you like this better, or an approach outlined in https://github.com/COVESA/vehicle_signal_specification/wiki/Proposal-%22struct%22:-Just-model-as-branches,-the-rest-is-deployment is just a matter of taste
+ - This is basically "tunneling" (anyone remember stuffing base64 in CDATA in XML? :) ). 
  - Your techstack may not "understand" what it is handling there, but in the end it does not matter, it is always about the endpoints understanding the semantics of data (even true for VSS)
  - Will never be used in standard catalogue
 
 
+## Comparison with modeling using branch
+Whether you like this better, or an approach outlined in https://github.com/COVESA/vehicle_signal_specification/wiki/Proposal-%22struct%22:-Just-model-as-branches,-the-rest-is-deployment is just a matter of taste. However, the difference between reusing branches for modeling higher-order data types and referencing external IDLs (multiple proposals) is that  
+When using  branches, sensors/attributes/actuators can still take only primitive types such as int, float, etc  
+When using external IDLs, sensors/attributes/actuators can take higher-order types (structs) defined in an IDL  
+
+For this reason, the external IDL approach fits better semantically - extending the "data type" that the sensors can take. 
+With branches, we get a fragmented system where higher-order types (structs) are defined as branches and primitive types are specified within the sensor/actuator/attribute node as a datatype property.
