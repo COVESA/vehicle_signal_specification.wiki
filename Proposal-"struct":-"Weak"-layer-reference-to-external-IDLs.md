@@ -61,3 +61,7 @@ When using external IDLs, sensors/attributes/actuators can take higher-order typ
 
 For this reason, the external IDL approach fits better semantically - extending the "data type" that the sensors can take. 
 With branches, we get a fragmented system where higher-order types (structs) are defined as branches and primitive types are specified within the sensor/actuator/attribute node as a datatype property.
+
+
+## Proof of concept
+Commit: https://github.com/kkoppolu1/vss-tools/commit/4f5d922e7edfc93a7c51dfc0f08c6dd690760f80
