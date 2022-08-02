@@ -3,11 +3,11 @@
 Target date: 30/06/2022
 
 ## Todo
-- [ ] documentation of layers in tools (@sebastian)
-- [ ] documentation of layers in vss (@daniel)
-- [ ] first example file for motorbike layer (if accepted - with remarks!)
+- [x] documentation of layers in tools (@sebastian)
+- [x] documentation of layers in vss (@daniel)
+- [x] first example file for motorbike layer (if accepted - with remarks!)
 - [x] wiper PR
-- [ ] logo!
+- [ ] logo! (Daniel to create PR with logo, try to update documentation with new logo for 3.0)
 - [x] tests @danielwilms
 
 
@@ -25,6 +25,7 @@ Target date: 30/06/2022
 - [ ] Create version tag
 - [ ] Publish in github, incl. files, documentation, release notes & history 
 
+Erik and Daniel and Adnan to discuss wed 17.00 CET
 
 # V2.2
 
