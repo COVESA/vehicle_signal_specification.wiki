@@ -9,6 +9,7 @@ Target date: 30/06/2022
 - [x] wiper PR
 - [ ] logo! (Daniel to create PR with logo, try to update documentation with new logo for 3.0)
 - [x] tests @danielwilms
+- [ ] instantiate PR
 
 
 ## Checklist VSS release
