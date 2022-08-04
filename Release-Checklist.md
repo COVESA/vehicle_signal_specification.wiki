@@ -44,3 +44,61 @@ Erik and Daniel and Adnan to discuss wed 17.00 CET
 - [x] Create version tag
 - [x] Publish in github, incl. files, documentation, release notes & history 
 
+
+# Instructions on how to create a release
+
+- Decide on PRs, which should be included
+- Decide on version (breaking changes introduced?)
+- Update tools on main repository
+
+```
+git submodule update --init
+cd vss-tools
+git remote add upstream https://github.com/GENIVI/vss-tools.git
+git checkout upstream/master
+git add vss-tools
+git commit
+```
+
+- Update VERSION file in master branch
+
+Change 3.0-develop to 3.0
+
+- Update default version in spec
+
+Change in branch VersionVSS in Vehicle.vspec. Remove default for label.
+
+- Update version in html documentation
+
+Update `Latest Released Version` in file menu-footer.html
+
+- Branch off to release branch
+
+"Create branch release/3.0"
+
+- Create version tag
+
+- Create log history since last release
+- Draft release notes
+Can be done by github UI, release note can be created by "Generate Release notes"
+Create summary
+If feasible, add outlook on upcoming changes (e.g. complex data types, profiles/overlays)
+
+- Create serialised files
+
+by "make xxx"
+Possibly make travis_targets, ambition include all "official" tools. Check if feasible to include "binary" (might be target specific)
+Create *.tar.gz, specify which files to include. Possibly by Makefile.
+
+- Publish in github, incl. files, documentation, release notes & history 
+
+Attach binaries. Json as stand alone to simplify upload in online viewers
+source code automatically attached
+- Merge "release/3.0" to "master"
+- Prepare for next release (e.g. update version)
+
+Change VERSION in master to 3.1-develop
+Change version in vspec
+Add update on master branch (only)
+
+
