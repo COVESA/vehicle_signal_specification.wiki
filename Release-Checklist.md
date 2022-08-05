@@ -123,14 +123,58 @@ This is updated by changing version number after `Latest Released Version:` in `
 
 ## Update master branch with changes
 
-Create commit, upload to fork of `vehicle_signal_specification` repository. Create pull request.
+Create commit, upload to fork of `vehicle_signal_specification` repository. Create pull request. Review and Merge
+
+(Now make sure that no other commits are merged before tagged)
+
+## Create version tag
+
+Can be performed locally and pushed to official VSS repository. Example below based on assumption that https://github.com/COVESA/vehicle_signal_specification is referenced by the remote `upstream`. 
+
+```
+git tag v3.0
+git push upstream v3.0
+```
+
+## Create output artifacts
+
+Create files to be uploaded
+
+```
+make travis_targets
+make tar
+```
+
+Verify that json file and *.tar.gz files exist.
+
+```
+vss_rel_3.0.json
+vss_rel_3.0.tar.gz
+```
+
+## Create Github Release
+### Draft release notes
+
+* Use the github UI at https://github.com/COVESA/vehicle_signal_specification/releases/new to draft a new release. 
+* Choose the tag you already have created (e.g. `v3.0`). 
+* Use the tag name as release name. 
+* Select previous tag and click `Generate release notes`.
+* Remove the `## New Contributors` section if present.
+* Add summary and outcome sections at top
+
+### Attach binaries
+
+Attach `*.json` and `*.tar.gz` files. The reason for the `*.json` file to be included both explicitly and in the `*.tar.gz` file is to simplify the usage of the JSON file in online JSON editors.
+
+### Save draft
+
 
 
 - Branch off to release branch
 
 "Create branch release/3.0"
 
-- Create version tag
+
 
 - Create log history since last release
 - Draft release notes
@@ -138,11 +182,6 @@ Can be done by github UI, release note can be created by "Generate Release notes
 Create summary
 If feasible, add outlook on upcoming changes (e.g. complex data types, profiles/overlays)
 
-- Create serialised files
-
-by "make xxx"
-Possibly make travis_targets, ambition include all "official" tools. Check if feasible to include "binary" (might be target specific)
-Create *.tar.gz, specify which files to include. Possibly by Makefile.
 
 - Publish in github, incl. files, documentation, release notes & history 
 
