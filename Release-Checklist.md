@@ -7,9 +7,9 @@ Target date: 30/06/2022
 - [x] documentation of layers in vss (@daniel)
 - [x] first example file for motorbike layer (if accepted - with remarks!)
 - [x] wiper PR
-- [ ] logo! (Daniel to create PR with logo, try to update documentation with new logo for 3.0)
+- [x] logo! (Daniel to create PR with logo, try to update documentation with new logo for 3.0)
 - [x] tests @danielwilms
-- [ ] instantiate PR
+- [x] instantiate PR
 
 
 ## Checklist VSS release
@@ -47,9 +47,22 @@ Erik and Daniel and Adnan to discuss wed 17.00 CET
 
 # Instructions on how to create a release
 
-- Decide on PRs, which should be included
-- Decide on version (breaking changes introduced?)
-- Update tools on main repository
+## Create a checklist for the planned release
+
+Add a `TODO` list and copy the checklist from an old release, put them at top of this document. Checklists for older release can be removed.
+
+## Decide on PRs, which should be included
+
+This concerns pull requests for both `vehicle_signal_specification` and `vss-tools` repositories. This is typically discussed and agreed in the weekly VSS meetings. Update the `TODO` list.
+
+## Decide on version number to use
+
+Versions are typically named as `X.Y.Z` where X is major version, Y minor version and Z patch version. In many cases only `X.Y` is used if Z is 0.
+General approach is to use `(X+1).0` if there are major additions or major changes causing incompatibility, otherwise use `X.(Y+1)`. A draft version number (e.g. `X.Y-develop`) shall already be in use on `master`branch, and it must be decided if that number shall be used for the release (i.e. only remove `-develop`) or if a different number shall be used.
+
+## Update tools on main repository
+
+This can be performed first when all pull requests intended for `vss-tools` for this release have been merged.
 
 ```
 git submodule update --init
@@ -59,10 +72,13 @@ git checkout upstream/master
 git add vss-tools
 git commit
 ```
+## Update `VERSION` file in master branch
 
-- Update VERSION file in master branch
+The naming scheme typically used is:
+ 
+* `X.Y` for offical releases
+* `X.Y-develop` for ongoing work intended to be released as `X.Y` in master branch 
 
-Change 3.0-develop to 3.0
 
 - Update default version in spec
 
