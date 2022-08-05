@@ -1,6 +1,14 @@
+# Introduction
+
+This page include detailed instructions on how to create a release but also serves as a page to follow up on plans and progress for upcoming releases
+
+# V3.1
+
+Target date: TBD
+
 # V3.0
 
-Target date: 30/06/2022
+Released 2022-08-05
 
 ## Todo
 - [x] documentation of layers in tools (@sebastian)
@@ -13,20 +21,19 @@ Target date: 30/06/2022
 
 
 ## Checklist VSS release
-- [ ] Decide on PRs, which should be included
-- [ ] Decide on version (breaking changes introduced?)
-- [ ] Update tools on main repository
-- [ ] Update VERSION file in master branch
-- [ ] Update default version in spec
-- [ ] Update version in html documentation
-- [ ] Branch off to release branch
-- [ ] Create log history since last release
-- [ ] Draft release notes
-- [ ] Create serialised files
-- [ ] Create version tag
-- [ ] Publish in github, incl. files, documentation, release notes & history 
-
-Erik and Daniel and Adnan to discuss wed 17.00 CET
+- [x] Create a checklist for the planned release
+- [x] Decide on PRs, which should be included
+- [x] Decide on version number to use
+- [x] Update tools on main repository
+- [x] Update `VERSION` file in master branch
+- [x] Update default version in spec
+- [x] Update version in html documentation
+- [x] Update master branch with changes
+- [x] Create version tag
+- [x] Create output artifacts
+- [x] Create Github Release
+- [x] Create release/maintenance branch
+- [x] Prepare for next release (e.g. update version)
 
 # V2.2
 
@@ -43,7 +50,6 @@ Erik and Daniel and Adnan to discuss wed 17.00 CET
 - [x] Create serialised files
 - [x] Create version tag
 - [x] Publish in github, incl. files, documentation, release notes & history 
-
 
 # Instructions on how to create a release
 
@@ -166,32 +172,32 @@ vss_rel_3.0.tar.gz
 
 Attach `*.json` and `*.tar.gz` files. The reason for the `*.json` file to be included both explicitly and in the `*.tar.gz` file is to simplify the usage of the JSON file in online JSON editors.
 
-### Save draft
+### Save draft and review
 
+Save the release as draft, then check the release at https://github.com/COVESA/vehicle_signal_specification/releases. Verify that 4 assets exist (2 manually added, 2 automatically created) and that they seem to be as expected.
+
+![image](https://user-images.githubusercontent.com/30996601/183068411-d3d2fe82-27ba-4695-af52-9cdf0e095ace.png)
+
+### Publish release
+
+If everything looks as expected, possibly after review by VSS collagues, edit the release and publish it.
 
 
 - Branch off to release branch
 
-"Create branch release/3.0"
+## Create release/maintenance branch
 
+For each major and minor release a branch on https://github.com/COVESA/vehicle_signal_specification is created. The format `release/X.Y` is used.
+This is to simplify for users who prefer to fetch latest release based on a specific major/minor version by branch instead of tag. The branch could possibly also be used for patches, i.e. pull requests intended for `3.0.1` can be merged to the branch `release/3.0`.
 
+`git push upstream master:release/3.0`
 
-- Create log history since last release
-- Draft release notes
-Can be done by github UI, release note can be created by "Generate Release notes"
-Create summary
-If feasible, add outlook on upcoming changes (e.g. complex data types, profiles/overlays)
+## Prepare for next release (e.g. update version)
 
+The last step is to prepare the master branch for new pull requests. If release version was `3.0`, then a possible identifier for next relese in code could be `3.1-develop`
 
-- Publish in github, incl. files, documentation, release notes & history 
+* Update `VERSION` file in master branch. 
+* Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`. Do not forget to add `default: 'develop'`
 
-Attach binaries. Json as stand alone to simplify upload in online viewers
-source code automatically attached
-- Merge "release/3.0" to "master"
-- Prepare for next release (e.g. update version)
-
-Change VERSION in master to 3.1-develop
-Change version in vspec
-Add update on master branch (only)
-
+Create a pull request, if needed have it reviewed and then merge it to master. After this everything is done and master branch is "unlocked" for merging new pull requests.
 
