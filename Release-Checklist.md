@@ -79,14 +79,47 @@ The naming scheme typically used is:
 * `X.Y` for offical releases
 * `X.Y-develop` for ongoing work intended to be released as `X.Y` in master branch 
 
+In most cases this step involves changing `X.Y-develop` to `X.Y`
 
-- Update default version in spec
+## Update default version in spec
 
-Change in branch VersionVSS in Vehicle.vspec. Remove default for label.
+Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`.
+For `VersionVSS.Label`there shall be no default value for released versions. For pre-releases `default: 'develop'` shall be used.
+An example is shown below.
 
-- Update version in html documentation
+```
+VersionVSS.Major:
+  datatype: uint32
+  type: attribute
+  default: 3
+  description: Supported Version of VSS - Major version.
 
-Update `Latest Released Version` in file menu-footer.html
+VersionVSS.Minor:
+  datatype: uint32
+  type: attribute
+  default: 0  
+  description: Supported Version of VSS - Minor version.
+
+VersionVSS.Patch:
+  datatype: uint32
+  type: attribute
+  default: 0
+  description: Supported Version of VSS - Patch version.
+
+VersionVSS.Label:
+  datatype: string
+  type: attribute
+  description: Label to further describe the version.
+
+```
+
+## Update version in html documentation
+
+The [generated documentation](https://covesa.github.io/vehicle_signal_specification/) mentions latest released version:
+
+![image](https://user-images.githubusercontent.com/30996601/183043043-c1736015-47b1-43fd-8f78-1154219af90a.png)
+
+This is updated by changing version number after `Latest Released Version:` in `docs-gen/layouts/partials/menu-footer.html`
 
 - Branch off to release branch
 
