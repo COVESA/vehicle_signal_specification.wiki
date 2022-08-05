@@ -121,6 +121,11 @@ The [generated documentation](https://covesa.github.io/vehicle_signal_specificat
 
 This is updated by changing version number after `Latest Released Version:` in `docs-gen/layouts/partials/menu-footer.html`
 
+## Update master branch with changes
+
+Create commit, upload to fork of `vehicle_signal_specification` repository. Create pull request.
+
+
 - Branch off to release branch
 
 "Create branch release/3.0"
