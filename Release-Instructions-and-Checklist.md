@@ -8,7 +8,7 @@ Target date: TBD
 
 # V3.0
 
-Released 2022-08-05
+Released 2022-08-09
 
 ## Todo
 - [x] documentation of layers in tools (@sebastian)
@@ -200,4 +200,17 @@ The last step is to prepare the master branch for new pull requests. If release 
 * Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`. Do not forget to add `default: 'develop'`
 
 Create a pull request, if needed have it reviewed and then merge it to master. After this everything is done and master branch is "unlocked" for merging new pull requests.
+
+## Workflow for fixing errors in a release
+
+If important errors are found shortly after tagging or possibly even after releasing it is possible to
+
+* Update release notes
+* Delete a release and create a new one as described below
+* Create a local branch based on the `release/X.Y` branch
+* Perform the changes needed
+* `git push upstream mybranch:release/3.0`
+* `git tag --force v3.0`
+* `git push --force upstream v3.0`
+* (Re-)create the release, if it previously was removed
 
