@@ -33,6 +33,7 @@ Released 2022-08-09
 - [x] Create output artifacts
 - [x] Create Github Release
 - [x] Create release/maintenance branch
+- [x] Tag `vss-tools`
 - [x] Prepare for next release (e.g. update version)
 
 # V2.2
@@ -192,6 +193,17 @@ This is to simplify for users who prefer to fetch latest release based on a spec
 
 `git push upstream master:release/3.0`
 
+#  Tag `vss-tools`
+
+Github releases does not include submodules. Even if a vss-tools versions indirectly are given by the tag in vss repo, it might be helpful to create a tag also in vss-tools, to make it easier to see which vss-tools versions that is used by each vss version.
+
+General idea (for now), tag and create a branch for fixes, if needed:
+
+* `git push upstream master:release/3.0`
+* `git tag v3.0`
+* `git push upstream v3.0`
+
+
 ## Prepare for next release (e.g. update version)
 
 The last step is to prepare the master branch for new pull requests. If release version was `3.0`, then a possible identifier for next relese in code could be `3.1-develop`
@@ -201,7 +213,7 @@ The last step is to prepare the master branch for new pull requests. If release 
 
 Create a pull request, if needed have it reviewed and then merge it to master. After this everything is done and master branch is "unlocked" for merging new pull requests.
 
-## Workflow for fixing errors in a release
+# Workflow for fixing errors in a release
 
 If important errors are found shortly after tagging or possibly even after releasing it is possible to
 
