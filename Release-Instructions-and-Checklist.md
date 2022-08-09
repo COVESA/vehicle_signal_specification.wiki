@@ -4,7 +4,7 @@ This page include detailed instructions on how to create a release but also serv
 
 # V3.1
 
-Target date: TBD
+Target date: TBD, possibly December 2022
 
 # V3.0
 
