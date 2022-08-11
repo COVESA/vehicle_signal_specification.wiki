@@ -74,7 +74,7 @@ This can be performed first when all pull requests intended for `vss-tools` for 
 ```
 git submodule update --init
 cd vss-tools
-git remote add upstream https://github.com/GENIVI/vss-tools.git
+git remote add upstream https://github.com/COVESA/vss-tools.git
 git checkout upstream/master
 git add vss-tools
 git commit
