@@ -206,12 +206,18 @@ General idea (for now), tag and create a branch for fixes, if needed:
 
 ## Prepare for next release (e.g. update version)
 
-The last step is to prepare the master branch for new pull requests. If release version was `3.0`, then a possible identifier for next relese in code could be `3.1-develop`
+The last step is to prepare the master branch for new pull requests. If release version was `3.0`, then a possible identifier for next release in code could be `3.1-develop`
 
 * Update `VERSION` file in master branch. 
 * Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`. Do not forget to add `default: 'develop'`
 
 Create a pull request, if needed have it reviewed and then merge it to master. After this everything is done and master branch is "unlocked" for merging new pull requests.
+
+Change to new version in vss-tools [setup file](https://github.com/COVESA/vss-tools/blob/master/setup.py)
+
+Should be of this form:
+`version ='3.1.dev+' +  r.stdout.rstrip().decode('UTF-8')`
+
 
 # Workflow for fixing errors in a release
 
