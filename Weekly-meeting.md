@@ -7,7 +7,6 @@ Discussing everything VSS, every Tuesday 16:00 CE(S)T.
 Withing the meetings we discuss issues and PRs of the following repositories:
 * [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification)
 * [COVESA/vss-tools](https://github.com/COVESA/vss-tools)
-* [w3c/vsso](https://github.com/w3c/vsso)
 
 [Join meeting](https://zoom.us/j/754644794?pwd=xudAUYzI2FIrjarmbjh_kyziHfW2LizNPg)  
 
@@ -20,4 +19,4 @@ Meeting cancellations will be announced here. Further updates on the meeting age
 
 ## Meeting cancellations
 
-* **05/10/21** No meeting, as COVESA All Members will be on the same day!
+
