@@ -22,6 +22,7 @@ Released 2022-08-09
 
 ## Checklist VSS release
 - [x] Create a checklist for the planned release
+- [x] Remove deprecated content 
 - [x] Decide on PRs, which should be included
 - [x] Decide on version number to use
 - [x] Update tools on main repository
@@ -66,6 +67,11 @@ This concerns pull requests for both `vehicle_signal_specification` and `vss-too
 
 Versions are typically named as `X.Y.Z` where X is major version, Y minor version and Z patch version. In many cases only `X.Y` is used if Z is 0.
 General approach is to use `(X+1).0` if there are major additions or major changes causing incompatibility, otherwise use `X.(Y+1)`. A draft version number (e.g. `X.Y-develop`) shall already be in use on `master`branch, and it must be decided if that number shall be used for the release (i.e. only remove `-develop`) or if a different number shall be used.
+
+## Remove deprecated content 
+
+If preparing a major release (i.e. `X.0`) then all code/content/signals that has been marked as deprecated within previous releases shall be removed.
+Search for `deprecation:`in *.vspec files. Also search for deprecation/deprecated in documentation and tools.
 
 ## Update tools on main repository
 
