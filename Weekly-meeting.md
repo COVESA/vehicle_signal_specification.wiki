@@ -10,6 +10,7 @@ Withing the meetings we discuss issues and PRs of the following repositories:
 
 [Join meeting](https://zoom.us/j/754644794?pwd=xudAUYzI2FIrjarmbjh_kyziHfW2LizNPg)  
 
+[Meeting agenda](https://wiki.covesa.global/display/WIK4/VSS+Meeting+Topics+and+Meeting+Notes)
 
 Notes usually taken in issues or PRs directly.
 
