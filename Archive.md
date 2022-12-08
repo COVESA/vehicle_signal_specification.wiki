@@ -1,0 +1,1 @@
+Folder for wiki pages that are obsolete or no longer maintained
