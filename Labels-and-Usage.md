@@ -1,19 +1,32 @@
 
 ## Proposed label structure
 
-<Issue Type>-<Priority>-<PR Type>
+A maintainer may set labels on issues and pull requests to simplify handling. If someone does not agree with assigned labels give a comment and/or bring up the topic on a VSS meeting.
 
-* question - either a question that as a
-* bug
-* enhancement
+### Type of Issue
 
-### Process Related
+Most could also be used for pull requests
 
-- Strategic - a change that significantly would change scope/meaning/technology of project. Shall be discussed in VSS project meetings. If meeting is in favor of the idea the Data Expert Group shall be involved - they may in turn consult or escalate to board, or decide that the change must be discussed at an AMM. Only after approval by Data Expert Group the change may be merged. From this point handled as a major change, but timeplan for release must be clearly communicated
+* question - Intended both for question that can be "easily" answered ("How do I do ...") but also for questions that require a discussion in a VSS Meeting ("Why do VSS ..."
+* bug - Something in VSS (or VSS-tools) that needs to be fixed
+* enhancement - Idea on enhancement or improvement.
+
+### Scope
+
+For Pull Requests and Issues - indicates how the PR or issue shall be handled.
+
+- Strategic - a change that significantly would change scope/meaning/technology of project. Shall be discussed in VSS project meetings. If meeting is in favor of the idea the Data Expert Group shall be involved - they may in turn consult or escalate to board, or decide that the change must be discussed at an AMM. Only after approval by Data Expert Group the change may be merged. From this point handled as a major change, but timeplan for release must be clearly communicated.
 - Major - a change that either significantly adds new functionality, or affects backward compatibility. May only be released as part of major release. A maintainer shall acknowledge the reception of the PR in a comment and ask for comments. If no-one objects within 2 weeks the PR can be merged by a maintainer. The PR shall be announced in VSS meetings and on other channels like Slack. If there are objections there shall be a formal vote. 
 - Minor - A change that is not major and not trivial. A maintainer shall acknowledge the reception of the PR in a comment and ask for comments. If no-one objects within 2 weeks the PR can be merged by a maintainer. No need for the PR to be announced or mentioned in VSS meetings unless there are objections.
-- Trivial - Spelling fixes, submodule update, trivial bug-fixes, critical bug-fixes and similar. A maintainer may merge the change directly if the maintainer does not have any objections and CI pass without problems. The maintainer may ask someone else to review or test the change, but it is not mandatory. 
-- Wontfix - used, possibly in combination with one of the others if a maintainer suggests that the enhancement proposal shall be closed or the pull request close ddue to that 
+- Trivial - Spelling fixes, submodule update, trivial bug-fixes, and similar. A maintainer may merge the change directly if the maintainer does not have any objections and CI pass without problems. The maintainer may ask someone else to review or test the change, but it is not mandatory. 
+- Critical - To be used for critical bug fixes. A maintainer may merge the change directly if the maintainer does not have any objections and CI pass without problems. The fix shall be discussed at next VSS meeting where it shall be decided if a new release is required.
+
+### Status
+
+Additional labels that might be used to indicate handling of ticket
+- Wontfix - Used as proposal from maintainer, or to indicate VSS meeting decision. If a maintainer suggests "wontfix" there shall be a comment explaining why and the maintainer shall wait at least 2 weeks before closing the issue to give time for objections, unless "wontfix" is decided at a VSS meeting in which case the ticket can be directly closed.
+- Duplicate - Used by maintainer to indicate that a ticket completely overlaps with an existing ticket. If a maintainer suggests "duplicate" there shall be a comment explaining why and the maintainer shall wait at least 2 weeks before closing the issue to give time for objections, unless "duplicate" is decided at a VSS meeting in which case the ticket can be directly closed.
+- Meeting - used temporarily to highlight that an issue/PR shall be discussed at a VSS meeting
 
 ## Old labels
 
