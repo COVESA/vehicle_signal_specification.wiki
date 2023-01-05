@@ -11,5 +11,6 @@ Welcome to the vehicle_signal_specification wiki!
   * [Proposal "struct": Reference external IDLs](https://github.com/COVESA/vehicle_signal_specification/wiki/Proposal-%22struct%22:-Reference-external-IDLs)
 * Way of Working and Guidelines
   * [Release Instructions and Checklist](https://github.com/COVESA/vehicle_signal_specification/wiki/Release-Instructions-and-Checklist)
+  * [Label Usage](https://github.com/COVESA/vehicle_signal_specification/wiki/Labels-and-Usage)
 * Old/Obsolete Topics
   * [VSS Layers - Supported since VSS 3.0](https://github.com/COVESA/vehicle_signal_specification/wiki/VSS-Layers-Concept)
