@@ -31,3 +31,4 @@ This is a list of features that has been discussed over the last years and could
 * Support of multiple trees - Today it is expected (by e.g. tooling) that there is only one tree (The `Vehicle`tree), it couldd be valid to support multiple trees
 * Cross-reference between trees - Assume e.g. there is a separate tree for charging station data, how can then a VSS signal point/reference to an instance of chargingstation, for example if you want a signal "NearestChargingStation"
 * Using ontology as source format - using a more expressive/structured format as source instead of vspec. If vspec is needed. it can be generated from ontology.
+* Agreeing on recommended extended attributes for specific purposes, e.g. for mapping DBC CAN messages to VSS signals
