@@ -2,9 +2,15 @@
 
 This page include detailed instructions on how to create a release but also serves as a page to follow up on plans and progress for upcoming releases
 
+Note: Check [this discussion](https://github.com/COVESA/vehicle_signal_specification/issues/473)
+
+# V4.0
+
+Target date: End of April 2023
+
 # V3.1
 
-Target date: TBD, possibly December 2022
+Target date: End of February 2023
 
 # V3.0
 
