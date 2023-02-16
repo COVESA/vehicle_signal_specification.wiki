@@ -3,14 +3,25 @@ This page intends to list the current VSS roadmap. Historically VSS has released
 See the [CHANGELOG](https://github.com/COVESA/vehicle_signal_specification/blob/master/CHANGELOG.md) for already merged or decided changes.
 ## Coming Releases
 
+### Version 3.1
+
+Planned for End of February 2023. 
+
+Changes:
+* Signals added
+* Experimental support for structs as type for JSON
+* Possibility to specify unit file
+
 ### Version 4.0
 
-Two major topics in active discussion justifying a new release are:
+Planned for End of April 2023
 
-* Struct Support
-* Treating units in a separate files
+Major topics:
+* Struct support, hopefully for all or most exporters
+* Units specified in VSS rather than vss-tools
 
-No planned date for v 4.0 yet exists
+Possible topic:
+* Changed instantiation using driver as reference rather than left/right, e.g. "driver door" rather than "left door" (or "right door" for RHD vehicle)
 
 ## Major features in discussion
 
