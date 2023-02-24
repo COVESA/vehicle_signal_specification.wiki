@@ -39,40 +39,7 @@ Released: 2023-02-24
 
 Released 2022-08-09
 
-
-
-## Checklist VSS release
-- [x] Create a checklist for the planned release
-- [x] Remove deprecated content 
-- [x] Decide on PRs, which should be included
-- [x] Decide on version number to use
-- [x] Update tools on main repository
-- [x] Update `VERSION` file in master branch
-- [x] Update default version in spec
-- [x] Update version in html documentation
-- [x] Update master branch with changes
-- [x] Create version tag
-- [x] Create output artifacts
-- [x] Create Github Release
-- [x] Create release/maintenance branch
-- [x] Tag `vss-tools`
-- [x] Prepare for next release (e.g. update version)
-
 # V2.2
-
-## Checklist VSS release
-- [x] Decide on PRs, which should be included
-- [x] Decide on version (breaking changes introduced?)
-- [x] Update tools on main repository
-- [x] Update VERSION file in master branch
-- [x] Update default version in spec
-- [x] Update version in html documentation
-- [x] Branch off to release branch
-- [x] Create log history since last release
-- [x] Draft release notes
-- [x] Create serialised files
-- [x] Create version tag
-- [x] Publish in github, incl. files, documentation, release notes & history 
 
 # Instructions on how to create a release
 
