@@ -4,13 +4,34 @@ This page include detailed instructions on how to create a release but also serv
 
 Note: Check [this discussion](https://github.com/COVESA/vehicle_signal_specification/issues/473)
 
+# V5.0
+
+Possible date: End of October 2023 (Fall AMM)
+
 # V4.0
 
-Target date: End of April 2023
+Target date: End of April 2023 (Spring AMM)
 
 # V3.1
 
 Target date: End of February 2023
+
+## Checklist
+- [X] Create a checklist for the planned release
+- [N/A] Remove deprecated content 
+- [X] Decide on PRs, which should be included
+- [X] Decide on version number to use
+- [ ] Update tools on main repository
+- [ ] Update `VERSION` file in master branch
+- [ ] Update default version in spec
+- [ ] Update version in html documentation
+- [ ] Update master branch with changes
+- [ ] Create version tag
+- [ ] Create output artifacts
+- [ ] Create Github Release
+- [ ] Create release/maintenance branch
+- [ ] Tag `vss-tools`
+- [ ] Prepare for next release (e.g. update version)
 
 # V3.0
 
@@ -230,6 +251,24 @@ Change to new version in vss-tools [setup file](https://github.com/COVESA/vss-to
 Should be of this form:
 `version ='3.1.dev+' +  r.stdout.rstrip().decode('UTF-8')`
 
+
+
+## Checklist VSS release Template
+- [ ] Create a checklist for the planned release
+- [ ] Remove deprecated content 
+- [ ] Decide on PRs, which should be included
+- [ ] Decide on version number to use
+- [ ] Update tools on main repository
+- [ ] Update `VERSION` file in master branch
+- [ ] Update default version in spec
+- [ ] Update version in html documentation
+- [ ] Update master branch with changes
+- [ ] Create version tag
+- [ ] Create output artifacts
+- [ ] Create Github Release
+- [ ] Create release/maintenance branch
+- [ ] Tag `vss-tools`
+- [ ] Prepare for next release (e.g. update version)
 
 # Workflow for fixing errors in a release
 
