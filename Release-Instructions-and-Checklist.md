@@ -12,6 +12,11 @@ Possible date: End of October 2023 (Fall AMM)
 
 Target date: End of April 2023 (Spring AMM)
 
+
+# V3.1.1
+
+Released: 2023-03-01
+
 # V3.1
 
 Released: 2023-02-24
@@ -265,4 +270,6 @@ If important errors are found shortly after tagging or possibly even after relea
 * `git tag --force v3.0`
 * `git push --force upstream v3.0`
 * (Re-)create the release, if it previously was removed
+
+Otherwise create a patch release, let release notes contain only changes from previous release, e.g. compare 3.1.1 with 3.1.0
 
