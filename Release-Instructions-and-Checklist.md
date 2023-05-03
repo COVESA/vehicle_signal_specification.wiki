@@ -10,7 +10,27 @@ Possible date: End of October 2023 (Fall AMM)
 
 # V4.0
 
-Target date: End of April 2023 (Spring AMM)
+Target date: Early May 2023
+
+
+## Checklist VSS release Template
+- [X] Create a checklist for the planned release
+- [ ] Remove deprecated content 
+- [ ] Decide on PRs, which should be included
+- [ ] Decide on version number to use
+- [ ] Update CHANGELOG
+- [ ] Update tools on main repository
+- [ ] Update `VERSION` file in master branch
+- [ ] Update default version in spec
+- [ ] Update version in html documentation
+- [ ] Update master branch with changes
+- [ ] Perform Testing
+- [ ] Create version tag
+- [ ] Create output artifacts
+- [ ] Create Github Release
+- [ ] Create release/maintenance branch
+- [ ] Tag `vss-tools`
+- [ ] Prepare for next release (e.g. update version)
 
 
 # V3.1.1
