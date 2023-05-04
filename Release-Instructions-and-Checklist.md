@@ -15,15 +15,15 @@ Target date: Early May 2023
 
 ## Checklist VSS release Template
 - [X] Create a checklist for the planned release
-- [ ] Remove deprecated content 
-- [ ] Decide on PRs, which should be included
-- [ ] Decide on version number to use
-- [ ] Update CHANGELOG
-- [ ] Update tools on main repository
-- [ ] Update `VERSION` file in master branch
-- [ ] Update default version in spec
-- [ ] Update version in html documentation
-- [ ] Update master branch with changes
+- [X] Remove deprecated content 
+- [X] Decide on PRs, which should be included
+- [X] Decide on version number to use
+- [X] Update CHANGELOG
+- [X] Update tools on main repository
+- [X] Update `VERSION` file in master branch
+- [X] Update default version in spec
+- [X] Update version in html documentation
+- [X] Update master branch with changes
 - [ ] Perform Testing
 - [ ] Create version tag
 - [ ] Create output artifacts
@@ -78,8 +78,16 @@ This concerns pull requests for both `vehicle_signal_specification` and `vss-too
 
 ## Decide on version number to use
 
+VSS intend to use [PEP](https://peps.python.org/pep-0440/) compliant version numbers. For versions to be released further limited by versions supported by [PyPI](https://pypi.org/).
+
+
+* X.Y or X.Y.Z - A released version.
+* X.Y.devN, N starting from 0 - Developer builds - normally not published to PyPI.
+* X.YaN, N starting from 0 - Pre-releases, may be published to PyPI if needed for testing purposes.
+* X.YrcN, N starting from 0 - Release candidates, to be published around two weeks before a major/minor release.
+
 Versions are typically named as `X.Y.Z` where X is major version, Y minor version and Z patch version. In many cases only `X.Y` is used if Z is 0.
-General approach is to use `(X+1).0` if there are major additions or major changes causing incompatibility, otherwise use `X.(Y+1)`. A draft version number (e.g. `X.Y-develop`) shall already be in use on `master`branch, and it must be decided if that number shall be used for the release (i.e. only remove `-develop`) or if a different number shall be used.
+General approach is to use `(X+1).0` if there are major additions or major changes causing incompatibility, otherwise use `X.(Y+1)`. A draft version number (e.g. `X.Y.dev0`) shall already be in use on `master`branch, and it must be decided if that number shall be used for the release (i.e. only remove `-develop`) or if a different number shall be used.
 
 ## Remove deprecated content 
 
@@ -107,15 +115,20 @@ git commit
 
 The naming scheme typically used is:
  
-* `X.Y` for offical releases
-* `X.Y-develop` for ongoing work intended to be released as `X.Y` in master branch 
+* `X.Y` for offical releases (or `X.Y.Z` if `Z != 0`)
+* `X.Ydev` for ongoing work intended to be released as `X.Y` in master branch 
 
-In most cases this step involves changing `X.Y-develop` to `X.Y`
+In most cases this step involves changing `X.Ydev` to `X.Y`
+
+*No reason to include `rcN` suffix here*
 
 ## Update default version in spec
 
 Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`.
-For `VersionVSS.Label`there shall be no default value for released versions. For pre-releases `default: 'develop'` shall be used.
+For `VersionVSS.Label`there shall be no default value for released versions. For pre-releases `default: 'dev'` shall be used.
+
+*No reason to include `rcN` suffix here*
+
 An example is shown below.
 
 ```
@@ -140,6 +153,7 @@ VersionVSS.Patch:
 VersionVSS.Label:
   datatype: string
   type: attribute
+  default: ''
   description: Label to further describe the version.
 
 ```
@@ -152,6 +166,8 @@ The [generated documentation](https://covesa.github.io/vehicle_signal_specificat
 
 This is updated by changing version number after `Latest Released Version:` in `docs-gen/layouts/partials/menu-footer.html`
 
+*No reason to include `rcN` suffix here*
+
 ## Update master branch with changes
 
 Create commit, upload to fork of `vehicle_signal_specification` repository. Create pull request. Review and Merge
@@ -162,9 +178,11 @@ Create commit, upload to fork of `vehicle_signal_specification` repository. Crea
 
 Run at least all tools from Makefile and verify that changes (if any) are as expected.
 
-## Create version tag
+## Create version tag (for both VSS and VSS-Tools)
 
 Can be performed locally and pushed to official VSS repository. Example below based on assumption that https://github.com/COVESA/vehicle_signal_specification is referenced by the remote `upstream`. 
+
+(For release candidate vX.YrcN, where N starts with 0)
 
 ```
 git tag v3.0
@@ -200,14 +218,25 @@ vss_rel_3.1.yaml
 * Use the tag name as release name. 
 * Select previous tag and click `Generate release notes`.
 * Remove the `## New Contributors` section if present.
-* Add summary and outcome sections at top
+* Set as pre-release if rc, otherwise latest
+* Add summary (but possibly not outlook) sections at top
+
+Template:
+```
+## Major Changes with this release:
+### Change 1
+### Change 2
+
+*See [VSS CHANGELOG](https://github.com/COVESA/vehicle_signal_specification/blob/master/CHANGELOG.md) and [VSS-Tools CHANGELOG](https://github.com/COVESA/vss-tools/blob/master/CHANGELOG.md) for more information. For complete list of commits see below.*
+```
+
+
 
 ### Attach binaries
 
 Attach the following files:`*.json`, `*.fidl`, `*.yaml, `*.csv`, `*.graphql.ts`, `*.idl`
 
 
-Attach `*.json` and `*.tar.gz` files. The reason for the `*.json` file to be included both explicitly and in the `*.tar.gz` file is to simplify the usage of the JSON file in online JSON editors.
 
 ### Save draft and review
 
@@ -223,12 +252,25 @@ If everything looks as expected, possibly after review by VSS collagues, edit th
 
 - Branch off to release branch
 
-## Create release/maintenance branch
+## Changing from rc to real release
+
+Idea is that after release candidate has been released, any changes for the release shall be directed to the 
+release branch (like `release/4.0`).
+
+What to do:
+
+* Check if there are new PRs
+* Create and upload new tags
+* Create new release
+
+## Create release/maintenance branch (for both VSS and VSS-Tools)
 
 For each major and minor release a branch on https://github.com/COVESA/vehicle_signal_specification is created. The format `release/X.Y` is used.
 This is to simplify for users who prefer to fetch latest release based on a specific major/minor version by branch instead of tag. The branch could possibly also be used for patches, i.e. pull requests intended for `3.0.1` can be merged to the branch `release/3.0`.
 
 `git push upstream master:release/3.0`
+
+*Use branch `/X.Y` even for release candidates*
 
 #  Tag `vss-tools`
 
@@ -243,10 +285,12 @@ General idea (for now), tag and create a branch for fixes, if needed:
 
 ## Prepare for next release (e.g. update version)
 
-The last step is to prepare the master branch for new pull requests. If release version was `3.0`, then a possible identifier for next release in code could be `3.1-develop`
+The last step is to prepare the master branch for new pull requests. If release version was `3.0`, then a possible identifier for next release in code could be `3.1.dev` (no trailing 0 for master)
 
 * Update `VERSION` file in master branch. 
-* Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`. Do not forget to add `default: 'develop'`
+* Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`. Do not forget to add `default: 'dev'`
+
+Run the tools - for example `make csv` and verify that the file name reflects version and the version signals are updated.
 
 Create a pull request, if needed have it reviewed and then merge it to master. After this everything is done and master branch is "unlocked" for merging new pull requests.
 
