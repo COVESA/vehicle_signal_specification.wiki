@@ -24,13 +24,16 @@ Target date: Early May 2023
 - [X] Update default version in spec
 - [X] Update version in html documentation
 - [X] Update master branch with changes
-- [ ] Perform Testing
-- [ ] Create version tag
-- [ ] Create output artifacts
-- [ ] Create Github Release
-- [ ] Create release/maintenance branch
-- [ ] Tag `vss-tools`
-- [ ] Prepare for next release (e.g. update version)
+- [X] Perform Testing
+- [X] Create version tag
+- [X] Create output artifacts
+- [X] Create Github Release
+- [X] Create release/maintenance branch
+- [X] Tag `vss-tools`
+- [X] Prepare for next release (e.g. update version)
+- [ ] Wait 2 weeks
+- [ ] Create official release
+- [ ] Merge/Cherry-pick relevant changes (if any) from release branch back to master
 
 
 # V3.1.1
@@ -321,6 +324,9 @@ Should be of this form:
 - [ ] Create release/maintenance branch
 - [ ] Tag `vss-tools`
 - [ ] Prepare for next release (e.g. update version)
+- [ ] Wait 2 weeks
+- [ ] Create official release
+- [ ] Merge/Cherry-pick relevant changes (if any) from release branch back to master
 
 # Workflow for fixing errors in a release
 
