@@ -4,16 +4,18 @@ This page include detailed instructions on how to create a release but also serv
 
 Note: Check [this discussion](https://github.com/COVESA/vehicle_signal_specification/issues/473)
 
-# V5.0
+# Status of upcoming releases
+
+## V5.0
 
 Possible date: End of October 2023 (Fall AMM)
 
-# V4.0
+## V4.0
 
-Target date: Early May 2023
+Target date: May 2023
+RC created: https://github.com/COVESA/vehicle_signal_specification/releases/tag/v4.0rc0
 
-
-## Checklist VSS release Template
+### Checklist VSS release Template
 - [X] Create a checklist for the planned release
 - [X] Remove deprecated content 
 - [X] Decide on PRs, which should be included
@@ -24,6 +26,7 @@ Target date: Early May 2023
 - [X] Update default version in spec
 - [X] Update version in html documentation
 - [X] Update master branch with changes
+- [X] Check links in *.md files and generated documentation
 - [X] Perform Testing
 - [X] Create version tag
 - [X] Create output artifacts
@@ -44,30 +47,11 @@ Released: 2023-03-01
 
 Released: 2023-02-24
 
-## Checklist
-- [X] Create a checklist for the planned release
-- [X] Remove deprecated content -N/A
-- [X] Decide on PRs, which should be included
-- [X] Decide on version number to use
-- [X] Update CHANGELOG
-- [X] Update tools on main repository
-- [X] Update `VERSION` file in master branch
-- [X] Update default version in spec
-- [X] Update version in html documentation
-- [X] Update master branch with changes
-- [X] Perform Testing
-- [X] Create version tag
-- [X] Create output artifacts
-- [X] Create Github Release
-- [X] Create release/maintenance branch
-- [X] Tag `vss-tools`
-- [X] Prepare for next release (e.g. update version)
-
 # V3.0
 
 Released 2022-08-09
 
-# V2.2
+
 
 # Instructions on how to create a release
 
@@ -177,9 +161,15 @@ Create commit, upload to fork of `vehicle_signal_specification` repository. Crea
 
 (Now make sure that no other commits are merged before tagged)
 
+## Check links in *.md files and generated documentation
+
+This is to verify that there are no dead links, see [file](https://github.com/COVESA/vehicle_signal_specification/blob/master/docs-gen/README.md).
+
 ## Perform Testing
 
 Run at least all tools from Makefile and verify that changes (if any) are as expected.
+
+Compare output with base release (do a diff)
 
 ## Create version tag (for both VSS and VSS-Tools)
 
@@ -288,7 +278,7 @@ General idea (for now), tag and create a branch for fixes, if needed:
 
 ## Prepare for next release (e.g. update version)
 
-The last step is to prepare the master branch for new pull requests. If release version was `3.0`, then a possible identifier for next release in code could be `3.1.dev` (no trailing 0 for master)
+The last step is to prepare the master branch for new pull requests. If release version was `3.0`, then a possible identifier for next release in code could be `3.1-dev` (no trailing 0 for master)
 
 * Update `VERSION` file in master branch. 
 * Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`. Do not forget to add `default: 'dev'`
@@ -299,8 +289,8 @@ Create a pull request, if needed have it reviewed and then merge it to master. A
 
 Change to new version in vss-tools [setup.py file](https://github.com/COVESA/vss-tools/blob/master/setup.py)
 
-Should be of this form:
-`version ='3.1.dev+' +  r.stdout.rstrip().decode('UTF-8')`
+Should be of this form (to comply with PyPI rules):
+`version ='3.1dev+' +  r.stdout.rstrip().decode('UTF-8')`
 
 *Note: COVESA does not publish any package to e.g. [PyPI](https://pypi.org/) so no need to have a version without dev here.*
 *If we would publish to PyPI then we would need to build and publish at least once without dev suffix*
@@ -317,6 +307,7 @@ Should be of this form:
 - [ ] Update default version in spec
 - [ ] Update version in html documentation
 - [ ] Update master branch with changes
+- [ ] Check links in *.md files and generated documentation
 - [ ] Perform Testing
 - [ ] Create version tag
 - [ ] Create output artifacts
