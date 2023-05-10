@@ -2,15 +2,17 @@
 
 Discussing everything VSS, every Tuesday 16:00 CE(S)T.
 
-(check https://wiki.covesa.global/display/WIK4/COVESA+Common+Meeting+Schedule  for global COVESA meeting schedule)
-
 Withing the meetings we discuss issues and PRs of the following repositories:
 * [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification)
 * [COVESA/vss-tools](https://github.com/COVESA/vss-tools)
 
-[Join meeting](https://zoom.us/j/754644794?pwd=xudAUYzI2FIrjarmbjh_kyziHfW2LizNPg)  
+Everyone is welcome to join!
 
-[Meeting agenda](https://wiki.covesa.global/display/WIK4/VSS+Meeting+Topics+and+Meeting+Notes)
+[Link to join the meeting](https://us06web.zoom.us/j/89537206152?pwd=eUIvUWN4b1hFenhFQXgxNGdOSjVvQT09)
+
+*Sometimes the meeting is cancelled, and meeting link above may change. The [COVESA Common Meeting Schedule](https://wiki.covesa.global/display/WIK4/COVESA+Common+Meeting+Schedule) shall contain up-to-date information.*
+
+[Link to Meeting agenda](https://wiki.covesa.global/display/WIK4/VSS+Meeting+Topics+and+Meeting+Notes)
 
 Notes usually taken in issues or PRs directly.
 
