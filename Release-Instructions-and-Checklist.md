@@ -229,7 +229,7 @@ Template:
 
 Attach the following files:`*.json`, `*.fidl`, `*.yaml, `*.csv`, `*.graphql.ts`, `*.idl`
 
-
+*Also add units.yaml?*
 
 ### Save draft and review
 
