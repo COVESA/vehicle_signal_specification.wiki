@@ -245,7 +245,7 @@ If everything looks as expected, possibly after review by VSS collagues, edit th
 
 - Branch off to release branch
 
-## Changing from rc to real release
+## Changing from rc to real release (or create new rc)
 
 Idea is that after release candidate has been released, any changes for the release shall be directed to the 
 release branch (like `release/4.0`).
@@ -255,6 +255,8 @@ What to do:
 * Check if there are new PRs
 * Create and upload new tags
 * Create new release
+
+Make sure to include new artifacts, and copy release note text if need
 
 ## Create release/maintenance branch (for both VSS and VSS-Tools)
 
