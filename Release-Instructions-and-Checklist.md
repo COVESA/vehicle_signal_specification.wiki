@@ -85,6 +85,13 @@ Search for `deprecation:`in *.vspec files. Also search for deprecation/deprecate
 
 For both VSS and VSS-tools repo, update CHANGELOG file with noteworthy changes
 
+## Update VSS-tools version
+
+Change version in [setup.py](https://github.com/COVESA/vss-tools/blob/master/setup.py), typically to a RC version like 4.1rc0
+See https://github.com/COVESA/vss-tools/wiki/PyPI-packing
+
+You can also create and upload a release candidate to PyPI already now
+
 ## Update tools on main repository
 
 This can be performed first when all pull requests intended for `vss-tools` for this release have been merged.
@@ -267,7 +274,7 @@ This is to simplify for users who prefer to fetch latest release based on a spec
 
 *Use branch `/X.Y` even for release candidates*
 
-#  Tag `vss-tools`
+##  Tag `vss-tools`
 
 Github releases does not include submodules. Even if a vss-tools versions indirectly are given by the tag in vss repo, it might be helpful to create a tag also in vss-tools, to make it easier to see which vss-tools versions that is used by each vss version.
 
@@ -276,6 +283,7 @@ General idea (for now), tag and create a branch for fixes, if needed:
 * `git push upstream master:release/3.0`
 * `git tag v3.0`
 * `git push upstream v3.0`
+
 
 
 ## Prepare for next release (e.g. update version)
@@ -294,9 +302,21 @@ Change to new version in vss-tools [setup.py file](https://github.com/COVESA/vss
 Should be of this form (to comply with PyPI rules):
 `version ='3.1dev+' +  r.stdout.rstrip().decode('UTF-8')`
 
-*Note: COVESA does not publish any package to e.g. [PyPI](https://pypi.org/) so no need to have a version without dev here.*
-*If we would publish to PyPI then we would need to build and publish at least once without dev suffix*
 
+## Wait 2 weeks
+
+## Create official release
+
+This includes:
+
+Change version in [setup.py](https://github.com/COVESA/vss-tools/blob/master/setup.py), typically to an official version like 4.1,
+see https://github.com/COVESA/vss-tools/wiki/PyPI-packing, and upload  a new release.
+
+Tag with official version, update vss-tools submodule reference, create new release.
+
+## Merge/Cherry-pick relevant changes (if any) from release branch back to master
+
+Make sure that correct version numbers remain after merge
 
 ## Checklist VSS release Template
 - [ ] Create a checklist for the planned release
@@ -304,6 +324,7 @@ Should be of this form (to comply with PyPI rules):
 - [ ] Decide on PRs, which should be included
 - [ ] Decide on version number to use
 - [ ] Update CHANGELOG
+- [ ] Update VSS-tools version
 - [ ] Update tools on main repository
 - [ ] Update `VERSION` file in master branch
 - [ ] Update default version in spec
