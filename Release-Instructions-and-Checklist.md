@@ -14,6 +14,7 @@ Possible date: End of October 2023 (Fall AMM)
 
 Target date: May 2023
 RC created: https://github.com/COVESA/vehicle_signal_specification/releases/tag/v4.0rc0
+Official Release 2023-05-22
 
 ### Checklist VSS release Template
 - [X] Create a checklist for the planned release
