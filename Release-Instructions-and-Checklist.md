@@ -34,9 +34,9 @@ RC created: https://github.com/COVESA/vehicle_signal_specification/releases/tag/
 - [X] Create release/maintenance branch
 - [X] Tag `vss-tools`
 - [X] Prepare for next release (e.g. update version)
-- [ ] Wait 2 weeks
-- [ ] Create official release
-- [ ] Merge/Cherry-pick relevant changes (if any) from release branch back to master
+- [X] Wait 2 weeks
+- [X] Create official release
+- [X] Merge/Cherry-pick relevant changes (if any) from release branch back to master
 
 
 # V3.1.1
@@ -315,6 +315,8 @@ see https://github.com/COVESA/vss-tools/wiki/PyPI-packing, and upload  a new rel
 Tag with official version, update vss-tools submodule reference, create new release.
 
 ## Merge/Cherry-pick relevant changes (if any) from release branch back to master
+
+If merging make sure that you get "right versions". Make sure to use new vss-tools.
 
 Make sure that correct version numbers remain after merge
 
