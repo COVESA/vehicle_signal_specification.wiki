@@ -239,6 +239,8 @@ Attach the following files:`*.json`, `*.fidl`, `*.yaml, `*.csv`, `*.graphql.ts`,
 
 *Also add units.yaml?*
 
+See https://github.com/COVESA/vehicle_signal_specification/issues/616
+
 ### Save draft and review
 
 Save the release as draft, then check the release at https://github.com/COVESA/vehicle_signal_specification/releases. Verify that 8 assets exist (6 manually added, 2 automatically created) and that they seem to be as expected.
