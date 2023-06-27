@@ -12,33 +12,7 @@ Possible date: End of October 2023 (Fall AMM)
 
 ## V4.0
 
-Target date: May 2023
-RC created: https://github.com/COVESA/vehicle_signal_specification/releases/tag/v4.0rc0
 Official Release 2023-05-22
-
-### Checklist VSS release Template
-- [X] Create a checklist for the planned release
-- [X] Remove deprecated content 
-- [X] Decide on PRs, which should be included
-- [X] Decide on version number to use
-- [X] Update CHANGELOG
-- [X] Update tools on main repository
-- [X] Update `VERSION` file in master branch
-- [X] Update default version in spec
-- [X] Update version in html documentation
-- [X] Update master branch with changes
-- [X] Check links in *.md files and generated documentation
-- [X] Perform Testing
-- [X] Create version tag
-- [X] Create output artifacts
-- [X] Create Github Release
-- [X] Create release/maintenance branch
-- [X] Tag `vss-tools`
-- [X] Prepare for next release (e.g. update version)
-- [X] Wait 2 weeks
-- [X] Create official release
-- [X] Merge/Cherry-pick relevant changes (if any) from release branch back to master
-
 
 # V3.1.1
 
@@ -91,7 +65,7 @@ For both VSS and VSS-tools repo, update CHANGELOG file with noteworthy changes
 Change version in [setup.py](https://github.com/COVESA/vss-tools/blob/master/setup.py), typically to a RC version like 4.1rc0
 See https://github.com/COVESA/vss-tools/wiki/PyPI-packing
 
-You can also create and upload a release candidate to PyPI already now
+You can also create and upload a release candidate to PyPI already now, see [instructions](https://github.com/COVESA/vss-tools/wiki/PyPI-packing)
 
 ## Update tools on main repository
 
@@ -250,7 +224,7 @@ Save the release as draft, then check the release at https://github.com/COVESA/v
 
 ### Publish release
 
-If everything looks as expected, possibly after review by VSS collagues, edit the release and publish it.
+If everything looks as expected, possibly after review by VSS colleagues, edit the release and publish it.
 
 
 - Branch off to release branch
@@ -316,6 +290,12 @@ Change version in [setup.py](https://github.com/COVESA/vss-tools/blob/master/set
 see https://github.com/COVESA/vss-tools/wiki/PyPI-packing, and upload  a new release.
 
 Tag with official version, update vss-tools submodule reference, create new release.
+
+Make sure to create and upload a new vss-tools pypi release, see 
+## Upload official pypi vss-tools package
+
+Change version in `setup.py` and upload new package as described in
+https://github.com/COVESA/vss-tools/wiki/PyPI-packing
 
 ## Merge/Cherry-pick relevant changes (if any) from release branch back to master
 
