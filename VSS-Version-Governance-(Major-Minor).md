@@ -20,7 +20,7 @@ List of changes that NOT shall be included in minor releases:
 * Changing unit of a signal
 * Changing name of a signal
     * But could in many cases be included in the minor release by using the "deprecated" approach, i.e. adding a signal with the new name and mark the old name as deprecated
-    * TBD: Do we still want to use deprecation as concept? Or is it better to just change name in "master" and keep minor-branches unchanged?
+    * **TBD**: Do we still want to use deprecation as concept? Or is it better to just change name in "master" and keep minor-branches unchanged?
 * Changing datatype of a signal, even for "simple ones" like uint8 to uint16
     * Rationale is that we do NOT know if downstream implementations can handle (simple) type mismatches, we have no recommendations that implementations shall be flexible on types, like accepting a response/request of type A if the value could be cast to type B.
 * Changing or adding "allowed" literals
@@ -51,7 +51,10 @@ List of changes that can be included in a minor release:
 * The project ambition for maintenance branches is to maintain them:
     * For 1 year after the major release
     * But at least 6 months after next major release. This gives downstream projects a 6 months window to migrate to the newer version
+    * **TBD**: Do we consider the time limits above reasonable?
     * Example: VSS 4.0 was released 2023-05-22. If we assume VSS 5.0 will be released 2024-05-01 then minor changes on master will be merged/cherry-picked to the 4.X branch until 2024-11-01.
+    * A minor release shall be created before a branch is "closed"
+    * If requested contributors may volunteer to maintain a maintenance-branch for a longer time
 
 
 
