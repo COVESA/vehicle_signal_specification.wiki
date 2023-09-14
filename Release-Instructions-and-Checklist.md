@@ -2,13 +2,23 @@
 
 This page include detailed instructions on how to create a release but also serves as a page to follow up on plans and progress for upcoming releases
 
+*Note: This page currently focus on releases from master branch, which from 2023-10-01 only will be used for major releaseas. Minor releases will be managed from a branch `<major>.X`, like `4.x`. This page does not yet fully reflect that.*
+
 Note: Check [this discussion](https://github.com/COVESA/vehicle_signal_specification/issues/473)
 
 # Status of upcoming releases
 
 ## V5.0
 
-Possible date: End of October 2023 (Fall AMM)
+Possible date: Spring 2024
+
+* Not much new content yet not part of or planned for 4.1
+
+## V4.1
+
+Possible date: Late 2023 (October-December)
+
+* Waiting for some minor features like UUID, JSONSchema, unexpanded JSON
 
 ## V4.0
 
@@ -49,7 +59,7 @@ VSS intend to use [PEP](https://peps.python.org/pep-0440/) compliant version num
 * X.YrcN, N starting from 0 - Release candidates, to be published around two weeks before a major/minor release.
 
 Versions are typically named as `X.Y.Z` where X is major version, Y minor version and Z patch version. In many cases only `X.Y` is used if Z is 0.
-General approach is to use `(X+1).0` if there are major additions or major changes causing incompatibility, otherwise use `X.(Y+1)`. A draft version number (e.g. `X.Y.dev0`) shall already be in use on `master`branch, and it must be decided if that number shall be used for the release (i.e. only remove `-develop`) or if a different number shall be used.
+General approach is to use `(X+1).0` if there are major additions or major changes causing incompatibility, otherwise use `X.(Y+1)`. A draft version number (e.g. `X.Y.dev0`) shall already be in use on `master` branch, and it must be decided if that number shall be used for the release (i.e. only remove `-develop`) or if a different number shall be used.
 
 ## Remove deprecated content 
 
@@ -244,6 +254,14 @@ Make sure to include new artifacts, and copy release note text if need
 
 ## Create release/maintenance branch (for both VSS and VSS-Tools)
 
+*New process (draft)*
+
+* Use a temporary branch `X.Yrc` for release candidates. That prevents the need to "lock" master/X.Y branch during rc evaluation.
+* When a major release is created add a branch for future minor releases, like if `5.0` is released add `5.X`
+ 
+
+*Old process below*
+
 For each major and minor release a branch on https://github.com/COVESA/vehicle_signal_specification is created. The format `release/X.Y` is used.
 This is to simplify for users who prefer to fetch latest release based on a specific major/minor version by branch instead of tag. The branch could possibly also be used for patches, i.e. pull requests intended for `3.0.1` can be merged to the branch `release/3.0`.
 
@@ -256,6 +274,9 @@ This is to simplify for users who prefer to fetch latest release based on a spec
 Github releases does not include submodules. Even if a vss-tools versions indirectly are given by the tag in vss repo, it might be helpful to create a tag also in vss-tools, to make it easier to see which vss-tools versions that is used by each vss version.
 
 General idea (for now), tag and create a branch for fixes, if needed:
+
+*TODO: Evaluate if release-branch is actually needed*
+*TODO: Possibly tag/retag on all levels, i.e. create `v5`, `v5.0` and `v5.0.0`*
 
 * `git push upstream master:release/3.0`
 * `git tag v3.0`
