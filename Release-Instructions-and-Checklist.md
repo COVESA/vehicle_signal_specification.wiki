@@ -219,7 +219,7 @@ Template:
 
 ### Attach binaries
 
-Attach the following files:`*.json`, `*.fidl`, `*.yaml, `*.csv`, `*.graphql.ts`, `*.idl`
+Attach the following files:`*.json`, `*.fidl`, `*.yaml`, `*.csv`, `*.graphql.ts`, `*.idl`
 
 *Also add units.yaml?*
 
@@ -298,7 +298,7 @@ Create a pull request, if needed have it reviewed and then merge it to master. A
 Change to new version in vss-tools [setup.py file](https://github.com/COVESA/vss-tools/blob/master/setup.py)
 
 Should be of this form (to comply with PyPI rules):
-`version ='3.1dev+' +  r.stdout.rstrip().decode('UTF-8')`
+`version ='4.1.dev0'`
 
 
 ## Wait 2 weeks
