@@ -31,6 +31,7 @@ Additional labels that might be used to indicate handling of ticket
 - Rework - committer must refactor or address comments
 - Waiting - Additional input from other body (TST, Board, Open Source Officer, Member company, ..) needed before a decision can be taken
 - Wontfix - Used as proposal from maintainer, or to indicate VSS meeting decision. If a maintainer suggests "wontfix" there shall be a comment explaining why and the maintainer shall wait at least 2 weeks before closing the issue to give time for objections, unless "wontfix" is decided at a VSS meeting in which case the ticket can be directly closed.
+- DoNotMerge - Used in addition to other labels. The content of this PR may be review/approved, but should not be merged, at least not now for some reason. It could be that it is intended first for a later release, or that changes in some other repository is needed
 - Duplicate - Used by maintainer to indicate that a ticket completely overlaps with an existing ticket. If a maintainer suggests "duplicate" there shall be a comment explaining why and the maintainer shall wait at least 2 weeks before closing the issue to give time for objections, unless "duplicate" is decided at a VSS meeting in which case the ticket can be directly closed.
 
 ## Old labels
