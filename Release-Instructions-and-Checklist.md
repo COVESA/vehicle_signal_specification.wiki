@@ -222,6 +222,7 @@ Template:
 Attach the following files:`*.json`, `*.fidl`, `*.yaml`, `*.csv`, `*.graphql.ts`, `*.idl`
 
 *Also add units.yaml?*
+**TODO: Also add no-expand for JSON**
 
 See https://github.com/COVESA/vehicle_signal_specification/issues/616
 
