@@ -201,8 +201,6 @@ vss_rel_3.1.idl
 vss_rel_3.1.fidl
 vss_rel_3.1.json
 vss_rel_3.1.yaml
-units.yaml
-quantitities.yaml
 ```
 
 ## Create Github Release
@@ -215,6 +213,9 @@ quantitities.yaml
 * Remove the `## New Contributors` section if present.
 * Set as pre-release if rc, otherwise latest
 * Add summary (but possibly not outlook) sections at top
+* Use `## Major Changes with this release` for major (X.0) release
+* Use `## Changes with this release` for minor release (X.Y), Y!=0
+* Possibly take content from `CHANGELOG.md`
 
 Template:
 ```
@@ -229,7 +230,11 @@ Template:
 
 ### Attach binaries
 
-Attach the following files:`*.json`, `*.fidl`, `*.yaml`, `*.csv`, `*.graphql.ts`, `*.idl`
+Attach the following files:`*.json`, `*_noexpand.json`, `*.fidl`, `*.yaml`, `*.csv`, `*.graphql.ts`, `*.idl`
+
+
+units.yaml
+quantitities.yaml
 
 *Also add units.yaml?*
 **TODO: Also add no-expand for JSON**
@@ -238,7 +243,7 @@ See https://github.com/COVESA/vehicle_signal_specification/issues/616
 
 ### Save draft and review
 
-Save the release as draft, then check the release at https://github.com/COVESA/vehicle_signal_specification/releases. Verify that 8 assets exist (6 manually added, 2 automatically created) and that they seem to be as expected.
+Save the release as draft, then check the release at https://github.com/COVESA/vehicle_signal_specification/releases. Verify that 11 assets exist (9 manually added (7 generated, 2 static), 2 automatically created) and that they seem to be as expected.
 
 ![image](https://user-images.githubusercontent.com/30996601/221186916-3f9ffe56-fb85-4137-9a34-88fabefb482d.png)
 
