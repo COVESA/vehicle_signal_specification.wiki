@@ -95,9 +95,9 @@ git commit
 The naming scheme typically used is:
  
 * `X.Y` for offical releases (or `X.Y.Z` if `Z != 0`)
-* `X.Ydev` for ongoing work intended to be released as `X.Y` in master branch 
+* `X.Y-dev` for ongoing work intended to be released as `X.Y` in master branch 
 
-In most cases this step involves changing `X.Ydev` to `X.Y`
+In most cases this step involves changing `X.Y-dev` to `X.Y`
 
 *No reason to include `rcN` suffix here*
 
