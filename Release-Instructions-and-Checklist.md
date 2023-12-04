@@ -61,6 +61,10 @@ VSS intend to use [PEP](https://peps.python.org/pep-0440/) compliant version num
 Versions are typically named as `X.Y.Z` where X is major version, Y minor version and Z patch version. In many cases only `X.Y` is used if Z is 0.
 General approach is to use `(X+1).0` if there are major additions or major changes causing incompatibility, otherwise use `X.(Y+1)`. A draft version number (e.g. `X.Y.dev0`) shall already be in use on `master` branch, and it must be decided if that number shall be used for the release (i.e. only remove `-develop`) or if a different number shall be used.
 
+## Create release branch
+
+To avoid "locking" the master branch, it is recommended to prepare the release in a `<number>.X` branch. When finished relevant parts shall be merged back to master.
+
 ## Remove deprecated content 
 
 If preparing a major release (i.e. `X.0`) then all code/content/signals that has been marked as deprecated within previous releases shall be removed.
@@ -147,7 +151,9 @@ This is updated by changing version number after `Latest Released Version:` in `
 
 *No reason to include `rcN` suffix here*
 
-## Update master branch with changes
+*For minor releases it can be updated, but does not necessarily needs to be merged back to master!*
+
+## Update remote/official branch with changes
 
 Create commit, upload to fork of `vehicle_signal_specification` repository. Create pull request. Review and Merge
 
@@ -156,6 +162,8 @@ Create commit, upload to fork of `vehicle_signal_specification` repository. Crea
 ## Check links in *.md files and generated documentation
 
 This is to verify that there are no dead links, see [file](https://github.com/COVESA/vehicle_signal_specification/blob/master/docs-gen/README.md).
+
+(Not necessary for minor release)
 
 ## Perform Testing
 
@@ -181,7 +189,7 @@ Create files to be uploaded
 (In the past output files were included in a `*.tar.gz` file - now individually uploaded)
 
 ```
-make travis_targets
+make mandatory_targets
 ```
 
 Verify that the following files exist (number/label may vary).
@@ -193,6 +201,8 @@ vss_rel_3.1.idl
 vss_rel_3.1.fidl
 vss_rel_3.1.json
 vss_rel_3.1.yaml
+units.yaml
+quantitities.yaml
 ```
 
 ## Create Github Release
