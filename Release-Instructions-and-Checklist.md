@@ -4,7 +4,11 @@ This page include detailed instructions on how to create a release but also serv
 
 *Note: This page currently focus on releases from master branch, which from 2023-10-01 only will be used for major releases. Minor releases will be managed from a branch `<major>.X`, like `4.x`. This page does not yet fully reflect that.*
 
-Note: Check [this discussion](https://github.com/COVESA/vehicle_signal_specification/issues/473)
+Related issues/PRs for reference
+* [473](https://github.com/COVESA/vehicle_signal_specification/issues/473)
+* [646](https://github.com/COVESA/vehicle_signal_specification/issues/646)
+* [704](https://github.com/COVESA/vehicle_signal_specification/issues/704)
+* [707](https://github.com/COVESA/vehicle_signal_specification/pull/707)
 
 # Status of upcoming releases
 
