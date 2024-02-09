@@ -2,7 +2,7 @@
 
 This page include detailed instructions on how to create a release but also serves as a page to follow up on plans and progress for upcoming releases
 
-*Note: This page currently focus on releases from master branch, which from 2023-10-01 only will be used for major releaseas. Minor releases will be managed from a branch `<major>.X`, like `4.x`. This page does not yet fully reflect that.*
+*Note: This page currently focus on releases from master branch, which from 2023-10-01 only will be used for major releases. Minor releases will be managed from a branch `<major>.X`, like `4.x`. This page does not yet fully reflect that.*
 
 Note: Check [this discussion](https://github.com/COVESA/vehicle_signal_specification/issues/473)
 
@@ -14,11 +14,11 @@ Possible date: Spring 2024
 
 * Not much new content yet not part of or planned for 4.1
 
+
+
 ## V4.1
 
-Possible date: Late 2023 (October-December)
-
-* Waiting for some minor features like UUID, JSONSchema, unexpanded JSON
+Official Release 2023-12-22
 
 ## V4.0
 
@@ -63,7 +63,7 @@ General approach is to use `(X+1).0` if there are major additions or major chang
 
 ## Create release branch
 
-To avoid "locking" the master branch, it is recommended to prepare the release in a `<number>.X` branch. When finished relevant parts shall be merged back to master.
+To avoid "locking" the master branch, it is recommended to prepare the release in a `release/X.Y` branch. When finished relevant parts shall be merged back to master.
 
 ## Remove deprecated content 
 
@@ -236,8 +236,6 @@ Attach the following files:`*.json`, `*_noexpand.json`, `*.fidl`, `*.yaml`, `*.c
 units.yaml
 quantitities.yaml
 
-*Also add units.yaml?*
-**TODO: Also add no-expand for JSON**
 
 See https://github.com/COVESA/vehicle_signal_specification/issues/616
 
@@ -290,9 +288,6 @@ This is to simplify for users who prefer to fetch latest release based on a spec
 Github releases does not include submodules. Even if a vss-tools versions indirectly are given by the tag in vss repo, it might be helpful to create a tag also in vss-tools, to make it easier to see which vss-tools versions that is used by each vss version.
 
 General idea (for now), tag and create a branch for fixes, if needed:
-
-*TODO: Evaluate if release-branch is actually needed*
-*TODO: Possibly tag/retag on all levels, i.e. create `v5`, `v5.0` and `v5.0.0`*
 
 * `git push upstream master:release/3.0`
 * `git tag v3.0`
@@ -379,3 +374,10 @@ If important errors are found shortly after tagging or possibly even after relea
 
 Otherwise create a patch release, let release notes contain only changes from previous release, e.g. compare 3.1.1 with 3.1.0
 
+# Patch release
+
+Patch releases can typically be performed using the base `release/X.Y` branch.
+
+# Post-release cleanup
+
+* 6 months after the release the release candidate tags may be deleted
