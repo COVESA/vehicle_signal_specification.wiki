@@ -47,6 +47,9 @@ List of changes that can be included in a minor release:
 * "master" branch is the default branch and will be used for the next major release
 * Whenever a major release is created a maintenance branch for minor releases shall be created
     * example: When v5.0 is released a branch 5.X shall be created, to be used for minor releases in the 5.X series
+* A release-branch (like `release/5.0` or `release/5.1`) may be created already at feature freeze but shall be created at latest at release
+    * The release branch shall never be deleted (see discussion in [Issue 704](https://github.com/COVESA/vehicle_signal_specification/issues/704))
+    * After release the branch may only be used for low risk changes intended for patches. Larger changes shall be added to the maintenance branch (like `5.X`instead)
 * A patch branch, like "5.0.X" may be created as well, but only if needed
 * The project ambition for maintenance branches is to maintain them:
     * For 1 year after the major release
