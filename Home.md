@@ -5,7 +5,6 @@ Welcome to the vehicle_signal_specification wiki!
 * Way of Working and Guidelines
   * [Release Instructions and Checklist](https://github.com/COVESA/vehicle_signal_specification/wiki/Release-Instructions-and-Checklist)
   * [Label Usage](https://github.com/COVESA/vehicle_signal_specification/wiki/Labels-and-Usage)
-  * [Commit signoff](https://github.com/COVESA/vehicle_signal_specification/wiki/Commit-signoff)
 * Old/Obsolete Topics
   * [VSS Layers - Supported since VSS 3.0](https://github.com/COVESA/vehicle_signal_specification/wiki/VSS-Layers-Concept)
   * [Complex data structures in VSS based systems](https://github.com/COVESA/vehicle_signal_specification/wiki/Complex-data-structures-in-VSS-based-systems)
