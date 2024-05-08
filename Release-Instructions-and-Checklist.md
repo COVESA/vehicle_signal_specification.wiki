@@ -14,10 +14,13 @@ Related issues/PRs for reference
 
 ## V5.0
 
-Possible date: Spring 2024
+Possible date: Fall 2024
 
-* Not much new content yet not part of or planned for 4.1
+* Not much new content yet not part of or planned for 4.2
 
+## V4.2 
+
+May 2024
 
 
 ## V4.1
@@ -79,6 +82,8 @@ Search for `deprecation:`in *.vspec files. Also search for deprecation/deprecate
 For both VSS and VSS-tools repo, update CHANGELOG file with noteworthy changes
 
 ## Update VSS-tools version
+
+*This is now done by tagging, no file to update!*
 
 Change version in [setup.py](https://github.com/COVESA/vss-tools/blob/master/setup.py), typically to a RC version like 4.1rc0
 See https://github.com/COVESA/vss-tools/wiki/PyPI-packing
@@ -289,6 +294,7 @@ This is to simplify for users who prefer to fetch latest release based on a spec
 
 ##  Tag `vss-tools`
 
+*NOTE: Tags for vss-tools must now follow pypi format, like `X.Y` or `X.Yrc0`*
 Github releases does not include submodules. Even if a vss-tools versions indirectly are given by the tag in vss repo, it might be helpful to create a tag also in vss-tools, to make it easier to see which vss-tools versions that is used by each vss version.
 
 General idea (for now), tag and create a branch for fixes, if needed:
@@ -310,6 +316,8 @@ Run the tools - for example `make csv` and verify that the file name reflects ve
 
 Create a pull request, if needed have it reviewed and then merge it to master. After this everything is done and master branch is "unlocked" for merging new pull requests.
 
+*No need to change version in vss-tools as it is managed through git tags.*
+*Possibly we can use an alpha version like `5.0.0a0` rather than `4.2`to make it more clear what version that is basis!*
 Change to new version in vss-tools [setup.py file](https://github.com/COVESA/vss-tools/blob/master/setup.py)
 
 Should be of this form (to comply with PyPI rules):
