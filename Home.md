@@ -1,6 +1,5 @@
 Welcome to the vehicle_signal_specification wiki!
 * [Weekly Meeting](https://github.com/COVESA/vehicle_signal_specification/wiki/Weekly-meeting)
-* [Roadmap](https://github.com/COVESA/vehicle_signal_specification/wiki/ROADMAP)
 * [VSS FAQ (In Progress)](https://github.com/COVESA/vehicle_signal_specification/wiki/VSS-FAQ----Collected-Questions-and-Answers)
 * Way of Working and Guidelines
   * [Release Instructions and Checklist](https://github.com/COVESA/vehicle_signal_specification/wiki/Release-Instructions-and-Checklist)
