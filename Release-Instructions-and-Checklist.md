@@ -218,7 +218,7 @@ vss_rel_3.1.yaml
 * Use the github UI at https://github.com/COVESA/vehicle_signal_specification/releases/new to draft a new release. 
 * Choose the tag you already have created (e.g. `v3.0`). 
 * Use the tag name as release name. 
-* Select previous tag and click `Generate release notes`.
+* Select previous tag and click `Generate release notes`. For minor releases no pull-requests will be presented
 * Remove the `## New Contributors` section if present.
 * Set as pre-release if rc, otherwise latest
 * Add summary (but possibly not outlook) sections at top
@@ -239,7 +239,7 @@ Template:
 
 ### Attach binaries
 
-Attach the following files:`*.json`, `*_noexpand.json`, `*.fidl`, `*.yaml`, `*.csv`, `*.graphql.ts`, `*.idl`
+Attach the following files:`*.json`, `*.jsonschema`, `*_noexpand.json`, `*.fidl`, `*.yaml`, `*.csv`, `*.graphql.ts`, `*.idl`
 
 
 units.yaml
@@ -250,7 +250,7 @@ See https://github.com/COVESA/vehicle_signal_specification/issues/616
 
 ### Save draft and review
 
-Save the release as draft, then check the release at https://github.com/COVESA/vehicle_signal_specification/releases. Verify that 11 assets exist (9 manually added (7 generated, 2 static), 2 automatically created) and that they seem to be as expected.
+Save the release as draft, then check the release at https://github.com/COVESA/vehicle_signal_specification/releases. Verify that 12 assets exist (10 manually added (8 generated, 2 static), 2 automatically created) and that they seem to be as expected.
 
 ![image](https://user-images.githubusercontent.com/30996601/221186916-3f9ffe56-fb85-4137-9a34-88fabefb482d.png)
 
