@@ -277,11 +277,12 @@ Make sure to include new artifacts, and copy release note text if need
 
 ## Create release/maintenance branch (for both VSS and VSS-Tools)
 
-*New process (draft)*
+*New process *
 
-* Use a temporary branch `X.Yrc` for release candidates. That prevents the need to "lock" master/X.Y branch during rc evaluation.
+* Create a  branch `release/X.Y` or `release/X.Y.Z` (when `Z>0`)  for release candidates of major versions. That prevents the need to "lock" master branch during rc evaluation.
 * When a major release is created add a branch for future minor releases, like if `5.0` is released add `5.X`
  
+*For vss repo, never delete the release branch, needed by some downstream projects*
 
 *Old process below*
 
