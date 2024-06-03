@@ -186,6 +186,8 @@ Can be performed locally and pushed to official VSS repository. Example below ba
 
 (For release candidate vX.YrcN, where N starts with 0)
 
+**For vss start with `v`, for vss-tools start with number**
+
 ```
 git tag v3.0
 git push upstream v3.0
@@ -331,7 +333,7 @@ Should be of this form (to comply with PyPI rules):
 
 This includes:
 
-Change version in [setup.py](https://github.com/COVESA/vss-tools/blob/master/setup.py), typically to an official version like 4.1,
+Tag a new version in vss-tools, typically to an official version like 4.1,
 see https://github.com/COVESA/vss-tools/wiki/PyPI-packing, and upload  a new release.
 
 Tag with official version, update vss-tools submodule reference, create new release.
@@ -339,7 +341,7 @@ Tag with official version, update vss-tools submodule reference, create new rele
 Make sure to create and upload a new vss-tools pypi release, see 
 ## Upload official pypi vss-tools package
 
-Change version in `setup.py` and upload new package as described in
+Tag and upload new package as described in
 https://github.com/COVESA/vss-tools/wiki/PyPI-packing
 
 ## Merge/Cherry-pick relevant changes (if any) from release branch back to master
