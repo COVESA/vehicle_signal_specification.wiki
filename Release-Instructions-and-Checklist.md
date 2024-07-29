@@ -350,6 +350,12 @@ If merging make sure that you get "right versions". Make sure to use new vss-too
 
 Make sure that correct version numbers remain after merge
 
+
+## Update vss-tools compatibility information tests
+
+* Add released version to https://github.com/COVESA/vss-tools/blob/master/tests/backward_compatibility/test_compatibility.py
+* Update https://github.com/COVESA/vss-tools/blob/master/README.md#compatibility-with-vss to include latest VSS and VSS-tools version
+
 ## Checklist VSS release Template
 - [ ] Create a checklist for the planned release
 - [ ] Remove deprecated content 
