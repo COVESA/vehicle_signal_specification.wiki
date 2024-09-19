@@ -16,7 +16,28 @@ Related issues/PRs for reference
 
 Possible date: Fall 2024
 
-* Not much new content yet not part of or planned for 4.2
+- [X] Create a checklist for the planned release
+- [X] Remove deprecated content 
+- [X] Decide on PRs, which should be included
+- [X] Decide on version number to use
+- [ ] Update CHANGELOG
+- [ ] Update VSS-tools version
+- [ ] Update tools on main repository
+- [ ] Update `VERSION` file in master branch
+- [ ] Update default version in spec
+- [ ] Update version in html documentation
+- [ ] Update master branch with changes
+- [ ] Check links in *.md files and generated documentation
+- [ ] Perform Testing
+- [ ] Create version tag
+- [ ] Create output artifacts
+- [ ] Create Github Release
+- [ ] Create release/maintenance branch
+- [ ] Tag `vss-tools`
+- [ ] Prepare for next release (e.g. update version)
+- [ ] Wait 2 weeks
+- [ ] Create official release
+- [ ] Merge/Cherry-pick relevant changes (if any) from release branch back to master
 
 ## V4.2 
 
@@ -70,7 +91,9 @@ General approach is to use `(X+1).0` if there are major additions or major chang
 
 ## Create release branch
 
-To avoid "locking" the master branch, it is recommended to prepare the release in a `release/X.Y` branch. When finished relevant parts shall be merged back to master.
+To avoid "locking" the master branch, it is recommended to prepare the release in a `release/X.Y` branch (for both vss and vss-tools). When finished relevant parts shall be merged back to master or relevant maintenance branch.
+
+Remaining work can be performed in release branch
 
 ## Remove deprecated content 
 
@@ -83,36 +106,28 @@ For both VSS and VSS-tools repo, update CHANGELOG file with noteworthy changes
 
 ## Update VSS-tools version
 
-*This is now done by tagging, no file to update!*
 
-Change version in [setup.py](https://github.com/COVESA/vss-tools/blob/master/setup.py), typically to a RC version like 4.1rc0
+
+Change version in [pyproject.toml](https://github.com/COVESA/vss-tools/blob/master/pyproject.toml), typically to a RC version like 4.1rc0
 See https://github.com/COVESA/vss-tools/wiki/PyPI-packing
 
-You can also create and upload a release candidate to PyPI already now, see [instructions](https://github.com/COVESA/vss-tools/wiki/PyPI-packing)
+Upload directly to the `release/X.Y` branch or create a pull request.
+
+You can also (preferably) create and upload a release candidate to PyPI already now, see [instructions](https://github.com/COVESA/vss-tools/wiki/PyPI-packing). Verify that it exists on [pypi](https://pypi.org/project/vss-tools/).
+If you create a pypi release also upload corresponding tag to github repo for traceability (no `v` as prefix.). 
 
 ## Update tools on main repository
 
+This is currently performed by changing [scripts/install_vss_tools.sh](https://github.com/COVESA/vehicle_signal_specification/blob/master/scripts/install_vss_tools.sh).
 This can be performed first when all pull requests intended for `vss-tools` for this release have been merged.
 
-```
-git submodule update --init
-cd vss-tools
-git fetch origin
-git checkout origin/master
-cd ..
-git add vss-tools
-git commit
-```
+*Note that this may change!*
+
+*Remember to change back to "master" when merging back*
+
 ## Update `VERSION` file in master branch
 
-The naming scheme typically used is:
- 
-* `X.Y` for offical releases (or `X.Y.Z` if `Z != 0`)
-* `X.Y-dev` for ongoing work intended to be released as `X.Y` in master branch 
-
-In most cases this step involves changing `X.Y-dev` to `X.Y`
-
-*No reason to include `rcN` suffix here*
+*No longer used!*
 
 ## Update default version in spec
 
@@ -188,73 +203,43 @@ Can be performed locally and pushed to official VSS repository. Example below ba
 
 **For vss start with `v`, for vss-tools start with number**
 
+
 ```
 git tag v3.0
 git push upstream v3.0
 ```
 
-## Create output artifacts
+### VSS
 
-Create files to be uploaded
+For VSS it is recommended to trigger a build of a draft release, that will automatically give a label. Then give number without `v`, a `v` will anyway be appended when tagging.
 
-(In the past output files were included in a `*.tar.gz` file - now individually uploaded)
+![image](https://github.com/user-attachments/assets/1e9d7ba1-1673-4d70-84e3-599297813e5b)
 
-```
-make mandatory_targets
-```
-
-Verify that the following files exist (number/label may vary).
-
-```
-vss_rel_3.1.csv
-vss_rel_3.1.graphql.ts
-vss_rel_3.1.idl
-vss_rel_3.1.fidl
-vss_rel_3.1.json
-vss_rel_3.1.yaml
-```
 
 ## Create Github Release
+
+This assumes that you have run the "Create Draft Release" action
+
 ### Draft release notes
 
-* Use the github UI at https://github.com/COVESA/vehicle_signal_specification/releases/new to draft a new release. 
-* Choose the tag you already have created (e.g. `v3.0`). 
-* Use the tag name as release name. 
-* Select previous tag and click `Generate release notes`. For minor releases no pull-requests will be presented
+* Use the draft release you have created
+* Select release branch and previous tag and click `Generate release notes`. For minor releases no pull-requests will be presented
 * Remove the `## New Contributors` section if present.
 * Set as pre-release if rc, otherwise latest
-* Add summary (but possibly not outlook) sections at top
-* Use `## Major Changes with this release` for major (X.0) release
-* Use `## Changes with this release` for minor release (X.Y), Y!=0
-* Possibly take content from `CHANGELOG.md`
+* Add a section `## Changes with this release` on top - Possibly take content from `CHANGELOG.md`
 
 Template:
 ```
-## Major Changes with this release:
+## Changes with this release:
 ### Change 1
 ### Change 2
 
 *See [VSS CHANGELOG](https://github.com/COVESA/vehicle_signal_specification/blob/master/CHANGELOG.md) and [VSS-Tools CHANGELOG](https://github.com/COVESA/vss-tools/blob/master/CHANGELOG.md) for more information. For complete list of commits see below.*
 ```
 
+### Sanity check of artifacts - verify that content is as expected
 
-
-### Attach binaries
-
-Attach the following files:`*.json`, `*.jsonschema`, `*_noexpand.json`, `*.fidl`, `*.yaml`, `*.csv`, `*.graphql.ts`, `*.idl`
-
-
-units.yaml
-quantitities.yaml
-
-
-See https://github.com/COVESA/vehicle_signal_specification/issues/616
-
-### Save draft and review
-
-Save the release as draft, then check the release at https://github.com/COVESA/vehicle_signal_specification/releases. Verify that 12 assets exist (10 manually added (8 generated, 2 static), 2 automatically created) and that they seem to be as expected.
-
-![image](https://user-images.githubusercontent.com/30996601/221186916-3f9ffe56-fb85-4137-9a34-88fabefb482d.png)
+Compare with previous releases
 
 
 ### Publish release
@@ -264,7 +249,11 @@ If everything looks as expected, possibly after review by VSS colleagues, edit t
 
 - Branch off to release branch
 
+* Unless you already have done this!*
+
 ## Changing from rc to real release (or create new rc)
+
+
 
 Idea is that after release candidate has been released, any changes for the release shall be directed to the 
 release branch (like `release/4.0`).
