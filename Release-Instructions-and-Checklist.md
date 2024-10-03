@@ -14,7 +14,8 @@ Related issues/PRs for reference
 
 ## V5.0
 
-Possible date: Fall 2024
+Planned October 2024
+Release candidate created
 
 - [X] Create a checklist for the planned release
 - [X] Remove deprecated content 
@@ -112,6 +113,8 @@ Change version in [pyproject.toml](https://github.com/COVESA/vss-tools/blob/mast
 See https://github.com/COVESA/vss-tools/wiki/PyPI-packing
 
 Upload directly to the `release/X.Y` branch or create a pull request.
+
+Update `poetry.lock` by doing `poetry lock`
 
 You can also (preferably) create and upload a release candidate to PyPI already now, see [instructions](https://github.com/COVESA/vss-tools/wiki/PyPI-packing). Verify that it exists on [pypi](https://pypi.org/project/vss-tools/).
 If you create a pypi release also upload corresponding tag to github repo for traceability (no `v` as prefix.). 
