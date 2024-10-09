@@ -214,10 +214,15 @@ git push upstream v3.0
 
 ### VSS
 
-For VSS it is recommended to trigger a build of a draft release, that will automatically give a label. Then give number without `v`, a `v` will anyway be appended when tagging.
+For VSS it is recommended to trigger a build of a draft release, that will automatically create a tag. Then give number without `v`, a `v` will anyway be appended when tagging.
 
 ![image](https://github.com/user-attachments/assets/1e9d7ba1-1673-4d70-84e3-599297813e5b)
 
+Another example
+
+![image](https://github.com/user-attachments/assets/29c37ad2-8024-4ee1-9bc1-23a1a75b91d1)
+
+Tagging will be performed when release is published.
 
 ## Create Github Release
 
@@ -264,8 +269,13 @@ release branch (like `release/4.0`).
 What to do:
 
 * Check if there are new PRs
+* Update version where needed 
+  * vss-tools : `pyproject.toml`
+* Create new pypi release
 * Create and upload new tags
 * Create new release
+  * Update vss-tools dependency
+* Upload/Replace "high level" tag, like `v5`pointing to latest `v5.X` tag/release
 
 Make sure to include new artifacts, and copy release note text if need
 
@@ -278,14 +288,6 @@ Make sure to include new artifacts, and copy release note text if need
  
 *For vss repo, never delete the release branch, needed by some downstream projects*
 
-*Old process below*
-
-For each major and minor release a branch on https://github.com/COVESA/vehicle_signal_specification is created. The format `release/X.Y` is used.
-This is to simplify for users who prefer to fetch latest release based on a specific major/minor version by branch instead of tag. The branch could possibly also be used for patches, i.e. pull requests intended for `3.0.1` can be merged to the branch `release/3.0`.
-
-`git push upstream master:release/3.0`
-
-*Use branch `/X.Y` even for release candidates*
 
 ##  Tag `vss-tools`
 
@@ -304,16 +306,13 @@ General idea (for now), tag and create a branch for fixes, if needed:
 
 The last step is to prepare the master branch for new pull requests. If release version was `3.0`, then a possible identifier for next release in code could be `3.1-dev` (no trailing 0 for master)
 
-* Update `VERSION` file in master branch. 
 * Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`. Do not forget to add `default: 'dev'`
 
 Run the tools - for example `make csv` and verify that the file name reflects version and the version signals are updated.
 
 Create a pull request, if needed have it reviewed and then merge it to master. After this everything is done and master branch is "unlocked" for merging new pull requests.
 
-*No need to change version in vss-tools as it is managed through git tags.*
-*Possibly we can use an alpha version like `5.0.0a0` rather than `4.2`to make it more clear what version that is basis!*
-Change to new version in vss-tools [setup.py file](https://github.com/COVESA/vss-tools/blob/master/setup.py)
+Change to new version in vss-tools [pyproject.toml file](https://github.com/COVESA/vss-tools/blob/master/pyproject.toml)
 
 Should be of this form (to comply with PyPI rules):
 `version ='4.1.dev0'`
@@ -328,7 +327,7 @@ This includes:
 Tag a new version in vss-tools, typically to an official version like 4.1,
 see https://github.com/COVESA/vss-tools/wiki/PyPI-packing, and upload  a new release.
 
-Tag with official version, update vss-tools submodule reference, create new release.
+Tag with official version, update vss-tools  reference, create new release.
 
 Make sure to create and upload a new vss-tools pypi release, see 
 ## Upload official pypi vss-tools package
