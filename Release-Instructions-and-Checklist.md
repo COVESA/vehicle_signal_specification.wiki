@@ -12,6 +12,10 @@ Related issues/PRs for reference
 
 # Status of upcoming releases
 
+## V5.1
+
+Planned June/July 2025
+
 ## V5.0
 
 Planned October 2024
