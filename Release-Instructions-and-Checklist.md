@@ -24,7 +24,6 @@ Planned June/July 2025
 - [ ] Update CHANGELOG
 - [ ] Update VSS-tools version
 - [ ] Update tools on main repository
-- [ ] Update `VERSION` file in master branch
 - [ ] Update default version in spec
 - [ ] Update version in html documentation
 - [ ] Update master branch with changes
