@@ -16,10 +16,6 @@ Related issues/PRs for reference
 
 Planned June/July 2025
 
-## V5.0
-
-Planned October 2024
-Release candidate created
 
 - [X] Create a checklist for the planned release
 - [X] Remove deprecated content 
@@ -43,6 +39,11 @@ Release candidate created
 - [ ] Wait 2 weeks
 - [ ] Create official release
 - [ ] Merge/Cherry-pick relevant changes (if any) from release branch back to master
+## V5.0
+
+October 2024
+
+
 
 ## V4.2 
 
@@ -118,7 +119,7 @@ See https://github.com/COVESA/vss-tools/wiki/PyPI-packing
 
 Upload directly to the `release/X.Y` branch or create a pull request.
 
-Update `poetry.lock` by doing `poetry lock`
+Update `uv.lock` by doing `uv lock`
 
 You can also (preferably) create and upload a release candidate to PyPI already now, see [instructions](https://github.com/COVESA/vss-tools/wiki/PyPI-packing). Verify that it exists on [pypi](https://pypi.org/project/vss-tools/).
 If you create a pypi release also upload corresponding tag to github repo for traceability (no `v` as prefix.). 
@@ -126,7 +127,7 @@ If you create a pypi release also upload corresponding tag to github repo for tr
 ## Update tools on main repository
 
 This is currently performed by changing [scripts/install_vss_tools.sh](https://github.com/COVESA/vehicle_signal_specification/blob/master/scripts/install_vss_tools.sh).
-This can be performed first when all pull requests intended for `vss-tools` for this release have been merged.
+This can be performed first when all pull requests intended for `vss-tools` for this release have been merged and a pypi release created
 
 *Note that this may change!*
 
@@ -173,6 +174,8 @@ VersionVSS.Label:
 ```
 
 ## Update version in html documentation
+
+(Only if releasing "latest" version, like releasing 6.0 or 5.1 if last was 5.0, but not if releasing 5.2 if 6.0 already has been released)
 
 The [generated documentation](https://covesa.github.io/vehicle_signal_specification/) mentions latest released version:
 
