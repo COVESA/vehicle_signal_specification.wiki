@@ -14,35 +14,11 @@ Related issues/PRs for reference
 
 ## V5.1
 
-Planned June/July 2025
+Released July 2025
 
-
-- [X] Create a checklist for the planned release
-- [X] Remove deprecated content 
-- [X] Decide on PRs, which should be included
-- [X] Decide on version number to use
-- [ ] Update CHANGELOG
-- [ ] Update VSS-tools version
-- [ ] Update tools on main repository
-- [ ] Update default version in spec
-- [ ] Update version in html documentation
-- [ ] Update master branch with changes
-- [ ] Check links in *.md files and generated documentation
-- [ ] Perform Testing
-- [ ] Create version tag
-- [ ] Create output artifacts
-- [ ] Create Github Release
-- [ ] Create release/maintenance branch
-- [ ] Tag `vss-tools`
-- [ ] Prepare for next release (e.g. update version)
-- [ ] Wait 2 weeks
-- [ ] Create official release
-- [ ] Merge/Cherry-pick relevant changes (if any) from release branch back to master
 ## V5.0
 
 October 2024
-
-
 
 ## V4.2 
 
@@ -75,7 +51,30 @@ Released 2022-08-09
 
 ## Create a checklist for the planned release
 
-Add a `TODO` list and copy the checklist from an old release, put them at top of this document. Checklists for older release can be removed.
+Copy the checklist below
+
+
+- [ ] Create a checklist for the planned release
+- [ ] Remove deprecated content 
+- [ ] Decide on PRs, which should be included
+- [ ] Decide on version number to use
+- [ ] Update CHANGELOG
+- [ ] Update VSS-tools version
+- [ ] Update tools on main repository
+- [ ] Update default version in spec
+- [ ] Update version in html documentation
+- [ ] Update master branch with changes
+- [ ] Check links in *.md files and generated documentation
+- [ ] Perform Testing
+- [ ] Create version tag
+- [ ] Create output artifacts
+- [ ] Create Github Release
+- [ ] Create release/maintenance branch
+- [ ] Tag `vss-tools`
+- [ ] Prepare for next release (e.g. update version)
+- [ ] Wait 2 weeks
+- [ ] Create official release
+- [ ] Merge/Cherry-pick relevant changes (if any) from release branch back to master
 
 ## Decide on PRs, which should be included
 
