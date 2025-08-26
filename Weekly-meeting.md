@@ -12,7 +12,11 @@ Everyone is welcome to join!
 
 *Sometimes the meeting is cancelled, and meeting link above may change. The [COVESA Common Meeting Schedule](https://wiki.covesa.global/display/WIK4/COVESA+Common+Meeting+Schedule) shall contain up-to-date information.*
 
-[Link to Meeting agenda](https://wiki.covesa.global/display/WIK4/VSS+Meeting+Topics+and+Meeting+Notes)
+[Link to Meeting agenda](https://covesa.atlassian.net/wiki/spaces/WIK4/pages/39067665/VSS+Meeting+Topics+and+Meeting+Notes)
+
+[Obsolete link to old wiki](https://wiki.covesa.global/display/WIK4/VSS+Meeting+Topics+and+Meeting+Notes)
+
+
 
 Notes usually taken in issues or PRs directly.
 
