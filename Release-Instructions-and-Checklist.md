@@ -12,9 +12,39 @@ Related issues/PRs for reference
 
 # Status of upcoming releases
 
+## V6.0
+
+Planned Dec 2025 or Jan 2026
+
+Code Freeze
+
+
+
+- [X] Create a checklist for the planned release
+- [ ] Remove deprecated content 
+- [ ] Decide on PRs, which should be included
+- [ ] Decide on version number to use
+- [ ] Update CHANGELOG
+- [ ] Update VSS-tools version
+- [ ] Update tools on main repository
+- [ ] Update default version in spec
+- [ ] Update version in html documentation
+- [ ] Update master branch with changes
+- [ ] Check links in *.md files and generated documentation
+- [ ] Perform Testing
+- [ ] Create version tag
+- [ ] Create output artifacts
+- [ ] Create Github Release
+- [ ] Create release/maintenance branch
+- [ ] Tag `vss-tools`
+- [ ] Prepare for next release (e.g. update version)
+- [ ] Wait 2 weeks
+- [ ] Create official release
+- [ ] Merge/Cherry-pick relevant changes (if any) from release branch back to master
+
 ## V5.1
 
-Released July 2025
+Released July 2025 (only VSS)
 
 ## V5.0
 
@@ -114,10 +144,26 @@ For both VSS and VSS-tools repo, update CHANGELOG file with noteworthy changes
 
 Change version in [pyproject.toml](https://github.com/COVESA/vss-tools/blob/master/pyproject.toml), typically to a RC version like 4.1rc0
 See https://github.com/COVESA/vss-tools/wiki/PyPI-packing
+Also see [vss-tools README](https://github.com/COVESA/vss-tools/blob/master/README.md) on how to do it with bump-my-version
+
+```bash
+(.venv) erik@vbox:~/vss-tools$ bump-my-version show-bump
+  Specified version (6.0.0-dev0) does not match last tagged version (4)                                                                                                                                                                                
+6.0.0-dev0 ── bump ─┬─ major ─ 7.0.0-dev0
+                    ├─ minor ─ 6.1.0-dev0
+                    ├─ patch ─ 6.0.1-dev0
+                    ├─ pre_l ─ 6.0.0-rc0
+                    ╰─ pre_n ─ 6.0.0-dev1
+
+.venv) erik@vbox:~/vss-tools$ bump-my-version bump pre_l
+  Specified version (6.0.0-dev0) does not match last tagged version (4)               
+```
+
+*Warning is expected as we do not have all tags in the same branch*
 
 Upload directly to the `release/X.Y` branch or create a pull request.
 
-Update `uv.lock` by doing `uv lock`
+Update `uv.lock` by doing `uv lock -U`
 
 You can also (preferably) create and upload a release candidate to PyPI already now, see [instructions](https://github.com/COVESA/vss-tools/wiki/PyPI-packing). Verify that it exists on [pypi](https://pypi.org/project/vss-tools/).
 If you create a pypi release also upload corresponding tag to github repo for traceability (no `v` as prefix.). 
