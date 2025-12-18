@@ -284,6 +284,7 @@ This assumes that you have run the "Create Draft Release" action
 * Use the draft release you have created
 * Select release branch and previous tag and click `Generate release notes`. For minor releases no pull-requests will be presented
 * Remove the `## New Contributors` section if present.
+  * From 6.0 no longer removed
 * Set as pre-release if rc, otherwise latest
 * Add a section `## Changes with this release` on top - Possibly take content from `CHANGELOG.md`
 
