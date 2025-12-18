@@ -84,23 +84,23 @@ Released 2022-08-09
 Copy the checklist below
 
 
-- [ ] Create a checklist for the planned release
-- [ ] Remove deprecated content 
-- [ ] Decide on PRs, which should be included
-- [ ] Decide on version number to use
-- [ ] Update CHANGELOG
-- [ ] Update VSS-tools version
-- [ ] Update tools on main repository
-- [ ] Update default version in spec
-- [ ] Update version in html documentation
+- [X] Create a checklist for the planned release
+- [X] Remove deprecated content 
+- [X] Decide on PRs, which should be included
+- [X] Decide on version number to use
+- [X] Update CHANGELOG
+- [X] Update VSS-tools version
+- [X] Update tools on main repository
+- [X] Update default version in spec
+- [X] Update version in html documentation
 - [ ] Update master branch with changes
-- [ ] Check links in *.md files and generated documentation
-- [ ] Perform Testing
+- [X] Check links in *.md files and generated documentation
+- [X] Perform Testing
 - [ ] Create version tag
 - [ ] Create output artifacts
 - [ ] Create Github Release
-- [ ] Create release/maintenance branch
-- [ ] Tag `vss-tools`
+- [X] Create release/maintenance branch
+- [X] Tag `vss-tools`
 - [ ] Prepare for next release (e.g. update version)
 - [ ] Wait 2 weeks
 - [ ] Create official release
@@ -184,7 +184,7 @@ This can be performed first when all pull requests intended for `vss-tools` for 
 ## Update default version in spec
 
 Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`.
-For `VersionVSS.Label`there shall be no default value for released versions. For pre-releases `default: 'dev'` shall be used.
+For `VersionVSS.Label` there shall be no default value for released versions (i.e. use `''`). For pre-releases `default: 'dev'` shall be used.
 
 *No reason to include `rcN` suffix here*
 
@@ -321,7 +321,7 @@ What to do:
 
 * Check if there are new PRs
 * Update version where needed 
-  * vss-tools : `pyproject.toml`
+  * vss-tools : `pyproject.toml`(with bump-my-version)
 * Create new pypi release
 * Create and upload new tags
 * Create new release
