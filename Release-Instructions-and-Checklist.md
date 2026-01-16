@@ -324,9 +324,9 @@ What to do:
 * Update version where needed 
   * vss-tools : `pyproject.toml`(with bump-my-version)
 * Create new pypi release
-* Create and upload new tags
+* Create and upload new tags for vss-tools
 * Create new release
-  * Update vss-tools dependency
+  * Update vss-tools dependency in `scripts/install_vss_tools.sh`
 * Upload/Replace "high level" tag, like `v5`pointing to latest `v5.X` tag/release
 
 Make sure to include new artifacts, and copy release note text if need
