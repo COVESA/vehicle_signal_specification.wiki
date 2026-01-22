@@ -14,33 +14,7 @@ Related issues/PRs for reference
 
 ## V6.0
 
-Planned Dec 2025 or Jan 2026
-
-Code Freeze
-
-
-
-- [X] Create a checklist for the planned release
-- [ ] Remove deprecated content 
-- [ ] Decide on PRs, which should be included
-- [ ] Decide on version number to use
-- [ ] Update CHANGELOG
-- [ ] Update VSS-tools version
-- [ ] Update tools on main repository
-- [ ] Update default version in spec
-- [ ] Update version in html documentation
-- [ ] Update master branch with changes
-- [ ] Check links in *.md files and generated documentation
-- [ ] Perform Testing
-- [ ] Create version tag
-- [ ] Create output artifacts
-- [ ] Create Github Release
-- [ ] Create release/maintenance branch
-- [ ] Tag `vss-tools`
-- [ ] Prepare for next release (e.g. update version)
-- [ ] Wait 2 weeks
-- [ ] Create official release
-- [ ] Merge/Cherry-pick relevant changes (if any) from release branch back to master
+Released Jan 2026
 
 ## V5.1
 
@@ -356,6 +330,10 @@ General idea (for now), tag and create a branch for fixes, if needed:
 
 ## Prepare for next release (e.g. update version)
 
+### VSS
+
+Update `scripts/install_vss_tools.sh`
+
 The last step is to prepare the master branch for new pull requests. If release version was `3.0`, then a possible identifier for next release in code could be `3.1-dev` (no trailing 0 for master)
 
 * Update default values for signals in branch `VersionVSS` in file `spec/Vehicle/Vehicle.vspec`. Do not forget to add `default: 'dev'`
@@ -364,10 +342,23 @@ Run the tools - for example `make csv` and verify that the file name reflects ve
 
 Create a pull request, if needed have it reviewed and then merge it to master. After this everything is done and master branch is "unlocked" for merging new pull requests.
 
+### VSS-tools
+
 Change to new version in vss-tools [pyproject.toml file](https://github.com/COVESA/vss-tools/blob/master/pyproject.toml)
 
 Should be of this form (to comply with PyPI rules):
 `version ='4.1.dev0'`
+
+```
+.venv-vss) erik@vbox:~/vss-tools$ bump-my-version show-bump
+  Specified version (6.0.0) does not match last tagged version (4)                                                                                                                                                                                
+6.0.0 ── bump ─┬─ major ─ 7.0.0-dev0
+               ├─ minor ─ 6.1.0-dev0
+               ├─ patch ─ 6.0.1-dev0
+               ├─ pre_l ─ invalid: The part has already the maximum value among ['dev', 'rc', 'final'] and cannot be bumped.
+               ╰─ pre_n ─ 6.0.0-final1
+(.venv-vss) erik@vbox:~/vss-tools$ bump-my-version bump major
+```
 
 
 ## Wait 2 weeks
