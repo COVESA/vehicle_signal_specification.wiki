@@ -12,6 +12,10 @@ Related issues/PRs for reference
 
 # Status of upcoming releases
 
+## V6.1
+
+Planned September 2026
+
 ## V6.0
 
 Released Jan 2026
