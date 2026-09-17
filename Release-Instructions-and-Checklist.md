@@ -125,6 +125,8 @@ See https://github.com/COVESA/vss-tools/wiki/PyPI-packing
 Also see [vss-tools README](https://github.com/COVESA/vss-tools/blob/master/README.md) on how to do it with bump-my-version
 
 ```bash
+
+(.venv) erik@vbox:~/vss-tools$ pip install bump-my-version
 (.venv) erik@vbox:~/vss-tools$ bump-my-version show-bump
   Specified version (6.0.0-dev0) does not match last tagged version (4)                                                                                                                                                                                
 6.0.0-dev0 ── bump ─┬─ major ─ 7.0.0-dev0
