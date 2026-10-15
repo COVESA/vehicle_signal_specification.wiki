@@ -441,4 +441,4 @@ Patch releases can typically be performed using the base `release/X.Y` branch.
 
 # Post-release cleanup
 
-* 6 months after the release the release candidate tags may be deleted
+* 6 months after the release the release candidate tags and release candidate releases may be deleted
