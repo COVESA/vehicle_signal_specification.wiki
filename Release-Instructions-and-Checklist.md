@@ -243,6 +243,8 @@ git tag v3.0
 git push upstream v3.0
 ```
 
+For VSS we also maintain a vX tag that points to the last vX.Y branch. When creating to a new release you need to move the tag to the new release
+
 ### VSS
 
 For VSS it is recommended to trigger a build of a draft release, that will automatically create a tag. Then give number without `v`, a `v` will anyway be appended when tagging.
