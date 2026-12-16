@@ -12,9 +12,13 @@ Related issues/PRs for reference
 
 # Status of upcoming releases
 
+## VSS-tools 6.2
+
+Planned December 2026
+
 ## V6.1
 
-Planned September 2026
+Released September 2026
 
 ## V6.0
 
